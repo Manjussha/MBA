@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strategic Management & Business Ethics - Q&A</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    padding: 12px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #fff;
+    padding: 16px 8px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #2a2a4a;
+  }
+  h1 small { display: block; font-size: 0.7rem; color: #888; margin-top: 4px; font-weight: normal; }
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    position: sticky;
+    top: 0;
+    background: #0f0f1a;
+    padding: 8px 0;
+    z-index: 10;
+  }
+  .filter-btn {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    background: #1a1a2e;
+    color: #aaa;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active { background: #e94560; color: #fff; border-color: #e94560; }
+  .section-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #e94560;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 18px 0 8px;
+    padding-left: 4px;
+  }
+  .priority-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .p-critical { background: #e94560; color: #fff; }
+  .p-high { background: #f5a623; color: #000; }
+  .p-medium { background: #4ecdc4; color: #000; }
+  .card {
+    background: #1a1a2e;
+    border: 1px solid #2a2a4a;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .card.open { border-color: #e94560; }
+  .card-header {
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .card-header:active { background: #222244; }
+  .q-text { font-size: 0.9rem; font-weight: 600; color: #fff; flex: 1; }
+  .q-marks { font-size: 0.7rem; color: #e94560; white-space: nowrap; font-weight: 700; }
+  .arrow {
+    font-size: 0.8rem;
+    color: #666;
+    transition: transform 0.3s;
+    margin-top: 3px;
+  }
+  .card.open .arrow { transform: rotate(90deg); color: #e94560; }
+  .card-body {
+    display: none;
+    padding: 0 16px 16px;
+    font-size: 0.82rem;
+    color: #ccc;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .card.open .card-body { display: block; }
+  .card-body h4 {
+    color: #e94560;
+    font-size: 0.82rem;
+    margin: 12px 0 6px;
+  }
+  .card-body h4:first-child { margin-top: 0; }
+  .card-body ul { padding-left: 18px; margin: 4px 0; }
+  .card-body li { margin-bottom: 3px; }
+  .card-body strong { color: #f0f0f0; }
+  .card-body .example {
+    background: #16213e;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin: 6px 0;
+    border-left: 3px solid #e94560;
+    font-size: 0.78rem;
+  }
+  .card-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 0.75rem;
+  }
+  .card-body th {
+    background: #16213e;
+    color: #e94560;
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .card-body td { padding: 6px 8px; border-bottom: 1px solid #2a2a4a; }
+  .card-body .model-tag {
+    display: inline-block;
+    background: #16213e;
+    color: #4ecdc4;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    margin: 2px 2px;
+  }
+  .conclusion {
+    background: linear-gradient(135deg, #1a2a1a, #1a2e1a);
+    border: 1px solid #2a4a2a;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: #a0d0a0;
+  }
+  .expand-all {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #16213e;
+    color: #e94560;
+    border: 1px solid #2a2a4a;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .vs-table td:first-child { color: #e94560; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>Strategic Management & Business Ethics
+  <small>MBA 3rd Sem | Paper 3.1 | 70 Marks | Q&A Cards</small>
+</h1>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="secA">Sec A (5m)</button>
+  <button class="filter-btn" data-filter="secB">Sec B (10m)</button>
+  <button class="filter-btn" data-filter="secC">Sec C (15m)</button>
+  <button class="filter-btn" data-filter="critical">Critical</button>
+</div>
+
+<button class="expand-all">Expand / Collapse All</button>
+
+<!-- ==================== SECTION A ==================== -->
+<div class="section-label">Section A - 5 Marks Each (Answer any 5 of 7)</div>
+
+<!-- Q1 -->
+<div class="card" data-sec="secA" data-pri="medium">
+  <div class="card-header">
+    <span class="q-text">Q1. Explain the three levels of strategy in an organization. <span class="priority-badge p-medium">MEDIUM</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>1. Corporate Level Strategy</h4>
+    <ul>
+      <li>Overall scope & direction of the entire organization</li>
+      <li>Decisions: which businesses/industries to compete in</li>
+      <li>Involves diversification, mergers, acquisitions, alliances</li>
+      <li>Made by <strong>top management & board</strong></li>
+    </ul>
+    <div class="example">Example: Tata Group deciding to enter hospitality with Taj Hotels</div>
+
+    <h4>2. Business Level Strategy (Competitive Strategy)</h4>
+    <ul>
+      <li>How to compete successfully in a particular market</li>
+      <li>Determines competitive advantage in a specific business unit</li>
+      <li>Cost leadership, differentiation, or focus strategies</li>
+      <li>Made by <strong>business unit heads</strong></li>
+    </ul>
+    <div class="example">Example: Maruti Suzuki competing through cost leadership</div>
+
+    <h4>3. Functional Level Strategy</h4>
+    <ul>
+      <li>Specific functional areas: marketing, finance, HR, operations</li>
+      <li>Supports & implements business-level strategies</li>
+      <li>Maximizes resource productivity & efficiency</li>
+      <li>Made by <strong>functional/department managers</strong></li>
+    </ul>
+    <div class="example">Example: Marketing dept creating a digital ad campaign to support growth</div>
+
+    <div class="conclusion"><strong>Relationship:</strong> Corporate &rarr; Business &rarr; Functional. All three must be aligned for organizational success.</div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q2. What is PESTLE Analysis? Explain its significance. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>PESTLE is a strategic tool to analyze <strong>macro-environmental factors</strong> affecting an organization.</p>
+    <h4>PESTLE Stands For:</h4>
+    <table>
+      <tr><th>Factor</th><th>Covers</th></tr>
+      <tr><td><strong>P</strong> - Political</td><td>Govt policies, stability, tax, trade restrictions</td></tr>
+      <tr><td><strong>E</strong> - Economic</td><td>GDP, inflation, interest rates, exchange rates</td></tr>
+      <tr><td><strong>S</strong> - Social</td><td>Demographics, culture, lifestyle, education</td></tr>
+      <tr><td><strong>T</strong> - Technological</td><td>Innovation, automation, R&D, tech change rate</td></tr>
+      <tr><td><strong>L</strong> - Legal</td><td>Employment law, consumer protection, IP rights</td></tr>
+      <tr><td><strong>E</strong> - Environmental</td><td>Climate change, sustainability, carbon footprint</td></tr>
+    </table>
+    <h4>Significance:</h4>
+    <ul>
+      <li><strong>Strategic Planning:</strong> Anticipate future opportunities & threats</li>
+      <li><strong>Risk Assessment:</strong> Identify risks before they become problems</li>
+      <li><strong>Decision Making:</strong> Comprehensive framework for informed decisions</li>
+      <li><strong>Market Entry:</strong> Essential for entering new markets</li>
+      <li><strong>Competitive Advantage:</strong> Respond faster than competitors</li>
+      <li><strong>Resource Allocation:</strong> Prioritize based on environmental conditions</li>
+      <li><strong>Adaptability:</strong> Enables proactive rather than reactive strategy</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="card" data-sec="secA" data-pri="medium">
+  <div class="card-header">
+    <span class="q-text">Q3. Explain the Strategy Implementation Process. <span class="priority-badge p-medium">MEDIUM</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Strategy implementation = translating strategic plans into action.</p>
+    <h4>7 Steps:</h4>
+    <ul>
+      <li><strong>Step 1 - Setting Annual Objectives:</strong> Break long-term goals into measurable annual targets. Align departmental goals with strategy.</li>
+      <li><strong>Step 2 - Developing Policies:</strong> Create guidelines for decision-making. Ensure consistency across departments.</li>
+      <li><strong>Step 3 - Resource Allocation:</strong> Distribute financial, human, physical, tech resources based on strategic priorities.</li>
+      <li><strong>Step 4 - Structure Alignment:</strong> Modify org structure to support strategy. Define roles & reporting.</li>
+      <li><strong>Step 5 - Managing Resistance to Change:</strong> Communicate clearly, address concerns, provide training.</li>
+      <li><strong>Step 6 - Developing Culture:</strong> Align culture with strategy. Foster supportive values & behaviors.</li>
+      <li><strong>Step 7 - Monitoring & Control:</strong> Establish KPIs, regular review, evaluate progress, corrective action.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q4. Explain the BCG Matrix with examples. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Developed by <strong>Bruce Henderson (1970)</strong>. Analyzes business units on two dimensions: Relative Market Share (X-axis) & Market Growth Rate (Y-axis).</p>
+    <h4>Four Quadrants:</h4>
+    <table>
+      <tr><th>Quadrant</th><th>Growth</th><th>Share</th><th>Strategy</th></tr>
+      <tr><td><strong>Stars</strong></td><td>High</td><td>High</td><td>Invest heavily</td></tr>
+      <tr><td><strong>Cash Cows</strong></td><td>Low</td><td>High</td><td>Milk profits</td></tr>
+      <tr><td><strong>Question Marks</strong></td><td>High</td><td>Low</td><td>Invest or divest</td></tr>
+      <tr><td><strong>Dogs</strong></td><td>Low</td><td>Low</td><td>Divest/liquidate</td></tr>
+    </table>
+    <div class="example"><strong>Stars:</strong> Apple iPhone (market leader, high growth)<br><strong>Cash Cows:</strong> Microsoft Office (dominant, mature market)<br><strong>Question Marks:</strong> New EV startup (high growth, low share)<br><strong>Dogs:</strong> Declining newspaper business</div>
+    <h4>Limitations:</h4>
+    <ul>
+      <li>Only considers two factors</li>
+      <li>Ignores synergies between business units</li>
+      <li>Oversimplifies complex decisions</li>
+      <li>Static model - snapshot in time</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="card" data-sec="secA" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q5. Explain Blue Ocean Strategy with examples. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Developed by <strong>W. Chan Kim & Renee Mauborgne (2005)</strong>. Create uncontested market spaces (blue oceans) instead of competing in saturated markets (red oceans).</p>
+    <h4>Red Ocean vs Blue Ocean:</h4>
+    <table>
+      <tr><th>Red Ocean</th><th>Blue Ocean</th></tr>
+      <tr><td>Compete in existing market</td><td>Create new market space</td></tr>
+      <tr><td>Beat the competition</td><td>Make competition irrelevant</td></tr>
+      <tr><td>Exploit existing demand</td><td>Create & capture new demand</td></tr>
+      <tr><td>Value-cost trade-off</td><td>Break value-cost trade-off</td></tr>
+    </table>
+    <h4>Four Actions Framework (ERRC):</h4>
+    <ul>
+      <li><strong>Eliminate:</strong> Factors the industry takes for granted</li>
+      <li><strong>Reduce:</strong> Factors below industry standard</li>
+      <li><strong>Raise:</strong> Factors above industry standard</li>
+      <li><strong>Create:</strong> Factors the industry never offered</li>
+    </ul>
+    <h4>Key Principles:</h4>
+    <ul>
+      <li>Reconstruct market boundaries</li>
+      <li>Focus on big picture (strategy canvas)</li>
+      <li>Reach beyond existing demand (non-customers)</li>
+      <li>Get strategic sequence right: Utility &rarr; Price &rarr; Cost &rarr; Adoption</li>
+    </ul>
+    <div class="example"><strong>Cirque du Soleil:</strong> New space between circus & theater<br><strong>Jio:</strong> Disrupted Indian telecom with free data<br><strong>Southwest Airlines:</strong> Low-cost no-frills flying attracted non-flyers</div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="card" data-sec="secA" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q6. Explain Strategic Control Systems & Balanced Scorecard. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Formal & informal mechanisms to <strong>monitor, evaluate, and adjust</strong> organizational strategies.</p>
+    <h4>Process (4 Steps):</h4>
+    <ul>
+      <li><strong>Step 1 - Setting Performance Standards:</strong> Clear, measurable benchmarks. SMART standards. Define KPIs.</li>
+      <li><strong>Step 2 - Measuring Actual Performance:</strong> Financial metrics (ROI, profit margins) + Non-financial (customer satisfaction, market share).</li>
+      <li><strong>Step 3 - Comparing Performance with Standards:</strong> Analyze deviations. Root cause analysis.</li>
+      <li><strong>Step 4 - Taking Corrective Action:</strong> Modify strategies, adjust resources, revise standards if unrealistic.</li>
+    </ul>
+    <h4>4 Types of Strategic Controls:</h4>
+    <ul>
+      <li><strong>Premise Control:</strong> Monitoring assumptions underlying the strategy</li>
+      <li><strong>Implementation Control:</strong> Monitoring step-by-step implementation</li>
+      <li><strong>Strategic Surveillance:</strong> Broad monitoring of external events</li>
+      <li><strong>Special Alert Control:</strong> Response to unexpected events/crises</li>
+    </ul>
+    <h4>Balanced Scorecard (Kaplan & Norton):</h4>
+    <table>
+      <tr><th>Perspective</th><th>Measures</th></tr>
+      <tr><td><strong>Financial</strong></td><td>Revenue growth, profitability, ROI</td></tr>
+      <tr><td><strong>Customer</strong></td><td>Satisfaction, retention, market share</td></tr>
+      <tr><td><strong>Internal Process</strong></td><td>Operational efficiency, quality, innovation</td></tr>
+      <tr><td><strong>Learning & Growth</strong></td><td>Employee skills, training, culture</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q7. Differentiate Internal and External Stakeholders. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <table class="vs-table">
+      <tr><th>Aspect</th><th>Internal</th><th>External</th></tr>
+      <tr><td>Definition</td><td>Within the organization</td><td>Outside the organization</td></tr>
+      <tr><td>Examples</td><td>Employees, managers, owners, board, shareholders</td><td>Customers, suppliers, govt, competitors, community, media</td></tr>
+      <tr><td>Control</td><td>Direct control</td><td>Limited/no control</td></tr>
+      <tr><td>Interest</td><td>Job security, career, compensation</td><td>Product quality, fair pricing, ethics</td></tr>
+      <tr><td>Influence</td><td>Daily operations & strategy</td><td>Market forces, regulations, opinion</td></tr>
+      <tr><td>Communication</td><td>Meetings, emails, intranet</td><td>PR, advertising, annual reports</td></tr>
+    </table>
+    <h4>Responsibility Towards Stakeholders:</h4>
+    <ul>
+      <li><strong>Employees:</strong> Fair wages, safe conditions, growth</li>
+      <li><strong>Shareholders:</strong> Profit, transparency, governance</li>
+      <li><strong>Customers:</strong> Quality products, fair pricing</li>
+      <li><strong>Community:</strong> CSR, employment, environment</li>
+      <li><strong>Government:</strong> Tax compliance, regulations</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="card" data-sec="secA" data-pri="medium">
+  <div class="card-header">
+    <span class="q-text">Q8. Differentiate Vision and Mission with examples. <span class="priority-badge p-medium">MEDIUM</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Vision Statement:</h4>
+    <ul>
+      <li>What the org wants to <strong>BECOME</strong> in the future</li>
+      <li>Long-term, aspirational, inspiring</li>
+      <li>Answers: <strong>"Where do we want to go?"</strong></li>
+    </ul>
+    <div class="example">Microsoft: "To help people and businesses realize their full potential"<br>Google: "To organize the world's information and make it universally accessible"</div>
+    <h4>Mission Statement:</h4>
+    <ul>
+      <li>Organization's <strong>PURPOSE</strong> and reason for existence NOW</li>
+      <li>Defines what, for whom, and how</li>
+      <li>Answers: <strong>"Why do we exist? What do we do?"</strong></li>
+    </ul>
+    <div class="example">Nike: "To bring inspiration and innovation to every athlete"<br>Tesla: "To accelerate the world's transition to sustainable energy"</div>
+    <h4>Key Differences:</h4>
+    <table class="vs-table">
+      <tr><th>Vision</th><th>Mission</th></tr>
+      <tr><td>Future-oriented</td><td>Present-oriented</td></tr>
+      <tr><td>Aspirational</td><td>Operational</td></tr>
+      <tr><td>Answers "Where?"</td><td>Answers "Why & What?"</td></tr>
+      <tr><td>Inspires</td><td>Guides daily operations</td></tr>
+      <tr><td>Rarely changes</td><td>Evolves with strategy</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="card" data-sec="secA" data-pri="medium">
+  <div class="card-header">
+    <span class="q-text">Q9. Explain the Strategy Formation Process. <span class="priority-badge p-medium">MEDIUM</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Steps in Strategy Formation:</h4>
+    <ul>
+      <li><strong>1. Environmental Scanning:</strong> Analyzing external (PESTLE, Porter's) and internal (SWOT) environments</li>
+      <li><strong>2. Strategy Formulation:</strong> Developing corporate, business, and functional level strategies</li>
+      <li><strong>3. Strategy Implementation:</strong> Resource allocation, structure, culture alignment</li>
+      <li><strong>4. Strategy Evaluation:</strong> Monitoring performance, comparing with standards, corrective action</li>
+    </ul>
+    <h4>Elements of Strategic Management Process:</h4>
+    <ul>
+      <li>Establishing vision, mission, and objectives</li>
+      <li>Environmental analysis (internal & external)</li>
+      <li>Strategy formulation</li>
+      <li>Strategy implementation</li>
+      <li>Strategic evaluation & control</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="card" data-sec="secA" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q10. Explain Ethical Decision Making & Corporate Governance. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Implications of Ethical Decision Making:</h4>
+    <ul>
+      <li><strong>Enhanced Reputation:</strong> Ethical companies attract better talent & customers</li>
+      <li><strong>Legal Protection:</strong> Reduces lawsuits, regulatory penalties</li>
+      <li><strong>Employee Morale:</strong> Higher engagement, reduced turnover</li>
+      <li><strong>Customer Trust:</strong> Consumers prefer ethical brands</li>
+      <li><strong>Investor Confidence:</strong> ESG investing is growing</li>
+      <li><strong>Long-term Sustainability:</strong> Ethical firms survive longer</li>
+    </ul>
+    <h4>Corporate Governance:</h4>
+    <p>System of rules, practices & processes by which a company is directed & controlled.</p>
+    <ul>
+      <li><strong>Key Principles:</strong> Transparency, Accountability, Fairness, Responsibility</li>
+      <li>Board ensures ethical behavior</li>
+      <li>Whistleblower policies protect ethical employees</li>
+      <li>Code of conduct sets behavioral standards</li>
+    </ul>
+    <div class="example">Example: Infosys known for strong corporate governance under Narayana Murthy</div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="card" data-sec="secA" data-pri="medium">
+  <div class="card-header">
+    <span class="q-text">Q11. Differentiate Horizontal and Vertical Integration. <span class="priority-badge p-medium">MEDIUM</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Horizontal Integration:</h4>
+    <ul>
+      <li>Acquiring/merging with <strong>competitors at the SAME level</strong> of value chain</li>
+      <li>Purpose: Increase market share, reduce competition, economies of scale</li>
+    </ul>
+    <div class="example">Facebook acquiring Instagram & WhatsApp<br>Disney acquiring 21st Century Fox</div>
+
+    <h4>Vertical Integration:</h4>
+    <p><strong>Forward (Toward Customer):</strong></p>
+    <ul>
+      <li>Control over distribution, higher margins, direct customer relationship</li>
+    </ul>
+    <div class="example">Apple opening its own retail stores<br>Nike selling directly through Nike.com</div>
+    <p><strong>Backward (Toward Supplier):</strong></p>
+    <ul>
+      <li>Control over raw materials, reduced supplier dependency, cost savings</li>
+    </ul>
+    <div class="example">Starbucks buying coffee farms<br>Netflix producing its own content</div>
+
+    <h4>Key Differences:</h4>
+    <table class="vs-table">
+      <tr><th>Horizontal</th><th>Vertical</th></tr>
+      <tr><td>Same level, acquiring competitors</td><td>Different levels, suppliers/distributors</td></tr>
+      <tr><td>Reduces competition</td><td>Reduces dependency</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== SECTION B ==================== -->
+<div class="section-label">Section B - 10 Marks Each (Answer any 3 of 4)</div>
+
+<!-- Q12 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q12. Discuss the importance of Business Ethics & CSR in Strategic Management. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Business Ethics - Importance:</h4>
+    <ul>
+      <li><strong>1. Builds Trust & Reputation:</strong> Ethical companies build strong brand. Trust leads to long-term profitability.</li>
+      <li><strong>2. Legal Compliance:</strong> Reduces lawsuits, fines, penalties. Companies Act 2013: spend 2% net profits on CSR.</li>
+      <li><strong>3. Employee Morale:</strong> Ethical workplaces attract & retain top talent. Higher engagement & productivity.</li>
+      <li><strong>4. Customer Loyalty:</strong> 73% millennials pay more for sustainable products. Brand loyalty increases with ethics.</li>
+      <li><strong>5. Competitive Advantage:</strong> Differentiates from competitors. Attracts ESG-conscious investors.</li>
+    </ul>
+    <div class="example">Tata Group: 150+ years of trust built on ethical foundation</div>
+
+    <h4>CSR (Corporate Social Responsibility):</h4>
+    <p>Commitment to contribute to sustainable economic development.</p>
+    <ul>
+      <li><strong>1. Stakeholder Value:</strong> Addresses ALL stakeholders. Triple Bottom Line: People, Planet, Profit.</li>
+      <li><strong>2. Sustainable Development:</strong> Integrates environmental sustainability into strategy.</li>
+      <li><strong>3. Community Development:</strong> Improves education, healthcare, infrastructure.</li>
+      <li><strong>4. Strategic Alignment:</strong> CSR aligned with strategy = maximum impact.</li>
+      <li><strong>5. Risk Management:</strong> Mitigates social & environmental risks.</li>
+    </ul>
+    <div class="example">ITC's e-Choupal: Combines rural development with supply chain efficiency<br>Infosys Foundation: Rural education & healthcare initiatives</div>
+
+    <h4>CSR Models:</h4>
+    <ul>
+      <li><span class="model-tag">Carroll's Pyramid</span> Economic &rarr; Legal &rarr; Ethical &rarr; Philanthropic</li>
+      <li><span class="model-tag">Stakeholder Theory</span> Balance interests of ALL stakeholders (R. Edward Freeman)</li>
+      <li><span class="model-tag">Triple Bottom Line</span> People, Planet, Profit (John Elkington)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="card" data-sec="secB" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q13. Explain the GE Nine Cell Model with examples. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Developed by <strong>GE + McKinsey (1970s)</strong> as improvement over BCG Matrix.</p>
+    <h4>Two Dimensions:</h4>
+    <ul>
+      <li><strong>Y-axis - Industry Attractiveness:</strong> Market size, growth rate, profitability, competition, technology</li>
+      <li><strong>X-axis - Business Unit Strength:</strong> Market share, brand, capacity, profit margins, technology</li>
+    </ul>
+    <h4>Three Zones (3x3 Grid):</h4>
+    <table>
+      <tr><th>Zone</th><th>Cells</th><th>Strategy</th></tr>
+      <tr><td style="color:#4ecdc4;"><strong>Green</strong></td><td>1, 2, 4 (top-left)</td><td><strong>Invest & Grow</strong> - High priority, pursue growth</td></tr>
+      <tr><td style="color:#f5a623;"><strong>Yellow</strong></td><td>3, 5, 7 (diagonal)</td><td><strong>Selectivity</strong> - Moderate priority, maintain position</td></tr>
+      <tr><td style="color:#e94560;"><strong>Red</strong></td><td>6, 8, 9 (bottom-right)</td><td><strong>Harvest/Divest</strong> - Minimize investment, extract cash</td></tr>
+    </table>
+    <h4>Example - Reliance Industries:</h4>
+    <div class="example">
+      <strong>Jio Telecom:</strong> High Attractiveness + Strong = Invest & Grow<br>
+      <strong>Reliance Retail:</strong> High + Strong = Invest & Grow<br>
+      <strong>Oil Refining:</strong> Medium + Strong = Invest & Grow<br>
+      <strong>Old textile unit:</strong> Low + Weak = Divest
+    </div>
+    <h4>Advantages over BCG:</h4>
+    <ul>
+      <li>Multiple factors instead of just two</li>
+      <li>Three-level rating (H/M/L) vs simple High/Low</li>
+      <li>Better for complex, diversified organizations</li>
+      <li>Considers qualitative + quantitative factors</li>
+    </ul>
+    <h4>Limitations:</h4>
+    <ul>
+      <li>Subjective assessment of factors</li>
+      <li>Complex & time-consuming</li>
+      <li>No account of interactions between units</li>
+      <li>Static model</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q14. Explain Porter's Five Forces Model in detail. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Developed by <strong>Michael E. Porter (Harvard, 1979)</strong>. Analyzes competitive forces within an industry.</p>
+
+    <h4>Force 1: Threat of New Entrants</h4>
+    <ul>
+      <li>New companies increase competition, reduce profitability</li>
+      <li><strong>Barriers:</strong> Economies of scale, capital, brand loyalty, patents, govt regulations</li>
+      <li>High barriers = Low threat (favorable for existing firms)</li>
+    </ul>
+    <div class="example">Pharma: High barriers due to patents & FDA approvals</div>
+
+    <h4>Force 2: Bargaining Power of Suppliers</h4>
+    <ul>
+      <li>Suppliers squeeze profitability by raising prices/reducing quality</li>
+      <li><strong>HIGH when:</strong> Few suppliers, no substitutes, high switching costs, critical product</li>
+    </ul>
+    <div class="example">Intel has high power over PC manufacturers</div>
+
+    <h4>Force 3: Bargaining Power of Buyers</h4>
+    <ul>
+      <li>Buyers force prices down, demand better quality/service</li>
+      <li><strong>HIGH when:</strong> Few large buyers, standardized products, low switching costs</li>
+    </ul>
+    <div class="example">Walmart has high power over small suppliers</div>
+
+    <h4>Force 4: Threat of Substitutes</h4>
+    <ul>
+      <li>Products from other industries serving same purpose</li>
+      <li><strong>HIGH when:</strong> Better price-performance ratio, low switching costs</li>
+    </ul>
+    <div class="example">Netflix as substitute for cable TV</div>
+
+    <h4>Force 5: Rivalry Among Existing Competitors</h4>
+    <ul>
+      <li>Intensity of competition among current players</li>
+      <li><strong>HIGH when:</strong> Many similar-sized competitors, slow growth, high fixed costs, low differentiation</li>
+    </ul>
+    <div class="example">Indian telecom: Jio vs Airtel vs Vi - intense price wars</div>
+
+    <h4>Limitations:</h4>
+    <ul>
+      <li>Assumes static market structure</li>
+      <li>Ignores role of government as separate force</li>
+      <li>Focuses on competition, not cooperation</li>
+      <li>Doesn't consider complementors</li>
+      <li>Difficult for highly diversified firms</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q15. Explain Expansion/Growth Strategy with Ansoff's Matrix. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Types of Expansion Strategies:</h4>
+
+    <h4>1. Market Penetration (Lowest Risk)</h4>
+    <ul><li>Increase share with existing products in existing markets</li><li>Methods: Aggressive marketing, competitive pricing, promotions</li></ul>
+    <div class="example">Coca-Cola increasing ads to gain share from Pepsi</div>
+
+    <h4>2. Market Development</h4>
+    <ul><li>Enter new markets with existing products</li><li>Methods: New regions, segments, distribution channels</li></ul>
+    <div class="example">OLA expanding to UK & Australia</div>
+
+    <h4>3. Product Development</h4>
+    <ul><li>New products in existing markets</li><li>Methods: Innovation, R&D, product line extensions</li></ul>
+    <div class="example">Apple introducing Apple Watch for existing customers</div>
+
+    <h4>4. Diversification</h4>
+    <ul>
+      <li><strong>Related (Concentric):</strong> New but related products/markets</li>
+      <li><strong>Unrelated (Conglomerate):</strong> Completely unrelated businesses</li>
+    </ul>
+    <div class="example">Related: Amazon &rarr; AWS<br>Unrelated: Tata (steel, software, hotels, automobiles)</div>
+
+    <h4>5. Integration Strategies</h4>
+    <ul>
+      <li><strong>Horizontal:</strong> Acquiring competitors (Facebook &rarr; Instagram)</li>
+      <li><strong>Forward Vertical:</strong> Toward customer (Apple retail stores)</li>
+      <li><strong>Backward Vertical:</strong> Toward supplier (Starbucks buying farms)</li>
+    </ul>
+
+    <h4>6. Internationalization</h4>
+    <ul><li>Methods: Exporting, licensing, franchising, JVs, wholly owned subsidiaries</li></ul>
+    <div class="example">McDonald's franchising in 100+ countries</div>
+
+    <h4>Ansoff's Growth Matrix:</h4>
+    <table>
+      <tr><th></th><th>Existing Products</th><th>New Products</th></tr>
+      <tr><td><strong>Existing Markets</strong></td><td>Market Penetration</td><td>Product Development</td></tr>
+      <tr><td><strong>New Markets</strong></td><td>Market Development</td><td>Diversification</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q16. Explain Porter's Value Chain Analysis. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Developed by <strong>Michael Porter (1985)</strong>. Identifies all activities a firm performs to create competitive advantage.</p>
+
+    <h4>Primary Activities (Directly create value):</h4>
+    <ul>
+      <li><strong>1. Inbound Logistics:</strong> Receiving, storing, distributing raw materials. Inventory management.</li>
+      <li><strong>2. Operations:</strong> Transforming inputs into final products. Manufacturing, assembly, quality control.</li>
+      <li><strong>3. Outbound Logistics:</strong> Distributing finished products. Order processing, delivery.</li>
+      <li><strong>4. Marketing & Sales:</strong> Advertising, pricing, promotions, channel selection.</li>
+      <li><strong>5. Service:</strong> After-sale support. Installation, repair, customer support, warranty.</li>
+    </ul>
+    <div class="example">Toyota: JIT inventory | Apple: Precision manufacturing | Amazon: Distribution network | Nike: Brand marketing | Apple: Genius Bar</div>
+
+    <h4>Support Activities (Enable primary activities):</h4>
+    <ul>
+      <li><strong>1. Firm Infrastructure:</strong> Management, planning, finance, legal</li>
+      <li><strong>2. Human Resource Management:</strong> Recruiting, training, compensation</li>
+      <li><strong>3. Technology Development:</strong> R&D, automation, innovation</li>
+      <li><strong>4. Procurement:</strong> Purchasing inputs, strategic sourcing</li>
+    </ul>
+
+    <h4>Creating Competitive Advantage:</h4>
+    <ul>
+      <li><strong>Cost Advantage:</strong> Reduce costs without sacrificing quality</li>
+      <li><strong>Differentiation Advantage:</strong> Add unique value for customers</li>
+      <li><strong>Margin</strong> = Total Value Created - Total Cost</li>
+    </ul>
+
+    <div class="example"><strong>Starbucks Value Chain:</strong><br>Inbound: Direct sourcing of premium beans<br>Operations: Consistent roasting, store ambiance<br>Outbound: Company-owned stores<br>Marketing: Brand experience, loyalty programs<br>Service: Barista training, personalized experience</div>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q17. Explain the Four Building Blocks of Competitive Advantage. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>According to <strong>Hill and Jones</strong>, four generic building blocks create competitive advantage:</p>
+
+    <h4>1. Superior Efficiency</h4>
+    <ul>
+      <li>Producing at <strong>lower cost</strong> than competitors</li>
+      <li>Methods: Economies of scale, learning effects, lean manufacturing, automation</li>
+    </ul>
+    <div class="example">Walmart: Efficient supply chain keeps costs low<br>Toyota Production System: Eliminates waste</div>
+
+    <h4>2. Superior Quality</h4>
+    <ul>
+      <li>Products perceived as having <strong>higher value</strong></li>
+      <li><strong>Quality as Excellence:</strong> Superior design, features, reliability</li>
+      <li><strong>Quality as Reliability:</strong> Consistently meets specs, defect-free</li>
+      <li>Methods: TQM, Six Sigma, continuous improvement</li>
+    </ul>
+    <div class="example">Toyota: Known for reliability<br>Mercedes-Benz: Known for excellence</div>
+
+    <h4>3. Superior Innovation</h4>
+    <ul>
+      <li>New products, processes, or business models competitors can't easily imitate</li>
+      <li>Types: Product innovation + Process innovation</li>
+      <li>First-mover advantage</li>
+    </ul>
+    <div class="example">Apple iPhone: Revolutionized smartphones<br>Uber: Innovated taxi industry with app-based rides</div>
+
+    <h4>4. Superior Customer Responsiveness</h4>
+    <ul>
+      <li>Identifying & satisfying needs <strong>better than competitors</strong></li>
+      <li>Methods: Customization, quick response, superior service</li>
+    </ul>
+    <div class="example">Amazon: Personalized recommendations, fast delivery<br>Zappos: Legendary customer service</div>
+
+    <h4>How They Interconnect:</h4>
+    <ul>
+      <li>Efficiency &rarr; competitive pricing</li>
+      <li>Quality &rarr; customer loyalty</li>
+      <li>Innovation &rarr; difficult to imitate</li>
+      <li>Customer Responsiveness &rarr; repeat business</li>
+    </ul>
+    <div class="conclusion">All four working together create <strong>SUSTAINABLE</strong> competitive advantage.</div>
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="card" data-sec="secB" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q18. Explain the McKinsey 7S Framework with application. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Developed by <strong>Tom Peters & Robert Waterman at McKinsey (1980s)</strong>. Seven interconnected elements for organizational effectiveness.</p>
+
+    <h4>Hard Elements (Easier to define):</h4>
+    <ul>
+      <li><strong>1. Strategy:</strong> Plan to build & maintain competitive advantage</li>
+      <li><strong>2. Structure:</strong> How the org is organized. Hierarchy, reporting, division of work.</li>
+      <li><strong>3. Systems:</strong> Daily procedures, IT systems, HR processes, performance measurement.</li>
+    </ul>
+
+    <h4>Soft Elements (Influenced by culture):</h4>
+    <ul>
+      <li><strong>4. Shared Values (CENTER):</strong> Core beliefs, culture, values that influence all others</li>
+      <li><strong>5. Style:</strong> Leadership & management approach</li>
+      <li><strong>6. Staff:</strong> People, their capabilities & development</li>
+      <li><strong>7. Skills:</strong> Distinctive competencies - what the org does best</li>
+    </ul>
+
+    <h4>Key Principles:</h4>
+    <ul>
+      <li>All 7 interconnected - change in one affects ALL</li>
+      <li>Shared Values at the CENTER connecting all</li>
+      <li>All 7 must be aligned for success</li>
+    </ul>
+
+    <h4>Applications:</h4>
+    <ul>
+      <li>Change Management - ensure alignment during transformation</li>
+      <li>M&A Integration - assess compatibility across 7S</li>
+      <li>Digital Transformation - Tech must align with skills & culture</li>
+      <li>Performance Improvement - diagnose misalignment</li>
+    </ul>
+
+    <div class="example"><strong>Google:</strong><br>Strategy: Innovation-driven | Structure: Flat, team-based | Systems: Data-driven, OKRs<br>Shared Values: Innovation, openness | Style: Democratic | Staff: Highly skilled | Skills: AI/ML, cloud</div>
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="card" data-sec="secB" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q19. Explain the Business Model Canvas (9 Building Blocks). <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Developed by <strong>Alexander Osterwalder & Yves Pigneur</strong>. Strategic tool for developing or documenting business models.</p>
+
+    <h4>Right Side (Revenue/Value):</h4>
+    <ul>
+      <li><strong>1. Customer Segments:</strong> Who you create value for. Mass, niche, segmented, diversified, multi-sided.</li>
+      <li><strong>2. Value Propositions:</strong> What value you deliver. Newness, performance, customization, price, convenience.</li>
+      <li><strong>3. Channels:</strong> How you reach customers. Awareness &rarr; Evaluation &rarr; Purchase &rarr; Delivery &rarr; After-sales.</li>
+      <li><strong>4. Customer Relationships:</strong> Personal assistance, self-service, automated, communities, co-creation.</li>
+      <li><strong>5. Revenue Streams:</strong> Asset sale, usage fee, subscription, licensing, advertising, brokerage.</li>
+    </ul>
+
+    <h4>Left Side (Cost/Infrastructure):</h4>
+    <ul>
+      <li><strong>6. Key Resources:</strong> Physical, intellectual (patents), human, financial.</li>
+      <li><strong>7. Key Activities:</strong> Production, problem-solving, platform management.</li>
+      <li><strong>8. Key Partnerships:</strong> Strategic alliances, JVs, buyer-supplier relationships.</li>
+      <li><strong>9. Cost Structure:</strong> Cost-driven vs Value-driven. Fixed costs, variable costs.</li>
+    </ul>
+
+    <div class="example"><strong>Examples:</strong><br>Google: Serves advertisers + users (multi-sided)<br>Uber: Convenient, affordable transport (value prop)<br>Netflix: Monthly subscriptions (revenue)<br>Apple + Foxconn: Key partnership</div>
+
+    <h4>Why It Matters:</h4>
+    <ul>
+      <li>Holistic view on a single page</li>
+      <li>Identifies gaps & opportunities</li>
+      <li>Facilitates strategic discussion</li>
+      <li>Easy to iterate & test assumptions</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="card" data-sec="secB" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q20. Explain Corporate Level Strategies with types. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>Corporate level strategies determine overall scope & direction of a diversified organization.</p>
+
+    <h4>1. Stability Strategy</h4>
+    <ul>
+      <li>Maintaining current operations without significant changes</li>
+      <li>When: Environment is stable, company performing well</li>
+      <li>Types: No-change, Pause/Proceed-with-caution, Profit strategy</li>
+    </ul>
+
+    <h4>2. Growth/Expansion Strategy</h4>
+    <ul>
+      <li>Expanding scope, revenue, market share</li>
+      <li>Methods: Market penetration, development, product development, diversification</li>
+    </ul>
+    <div class="example">Reliance Jio's aggressive telecom expansion</div>
+
+    <h4>3. Retrenchment Strategy</h4>
+    <ul>
+      <li><strong>Turnaround:</strong> Restructuring to improve performance (IBM: hardware &rarr; services)</li>
+      <li><strong>Divestiture:</strong> Selling off a business unit (Ford selling JLR to Tata)</li>
+      <li><strong>Liquidation:</strong> Closing down entirely (last resort)</li>
+      <li><strong>Harvest:</strong> Maximize short-term cash before exiting</li>
+    </ul>
+
+    <h4>4. Combination Strategy</h4>
+    <ul>
+      <li>Different strategies for different business units simultaneously</li>
+      <li>Most large diversified companies use this</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q21 -->
+<div class="card" data-sec="secB" data-pri="medium">
+  <div class="card-header">
+    <span class="q-text">Q21. Explain Business Model Disruptions and their repercussions. <span class="priority-badge p-medium">MEDIUM</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Types of Disruption:</h4>
+    <ul>
+      <li><strong>1. Digital Disruption:</strong> Technology transforms traditional models</li>
+      <li><strong>2. Platform Disruption:</strong> Two-sided platforms replace intermediaries</li>
+      <li><strong>3. Low-End Disruption:</strong> Simpler, cheaper alternatives</li>
+      <li><strong>4. New Market Disruption:</strong> Creating entirely new markets</li>
+    </ul>
+    <div class="example">Netflix &rarr; Blockbuster | Airbnb &rarr; Hotels<br>Southwest Airlines: No-frills flying | Jio: Affordable mobile internet</div>
+
+    <h4>Repercussions:</h4>
+    <ul>
+      <li>Established companies lose market share rapidly</li>
+      <li>Industry boundaries become blurred</li>
+      <li>New skills & capabilities become essential</li>
+      <li>Consumer expectations shift permanently</li>
+      <li>Traditional business models become obsolete</li>
+      <li>Employment patterns change</li>
+    </ul>
+
+    <h4>How to Respond:</h4>
+    <ul>
+      <li>Embrace digital transformation</li>
+      <li>Develop agile & adaptive strategies</li>
+      <li>Invest in innovation & R&D</li>
+      <li>Build strategic partnerships</li>
+      <li>Create separate units for new business models</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="card" data-sec="secB" data-pri="medium">
+  <div class="card-header">
+    <span class="q-text">Q22. Discuss Managing Technology and Innovation strategically. <span class="priority-badge p-medium">MEDIUM</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Importance:</h4>
+    <ul>
+      <li><strong>Competitive Advantage:</strong> Tech leaders dominate industries</li>
+      <li><strong>Efficiency:</strong> Automation reduces costs</li>
+      <li><strong>Product Development:</strong> New & improved products</li>
+      <li><strong>Market Expansion:</strong> Opens new markets</li>
+      <li><strong>Customer Experience:</strong> Improves service delivery</li>
+    </ul>
+
+    <h4>Strategic Technology Management:</h4>
+    <ul>
+      <li><strong>1. Scanning:</strong> Monitoring technological developments</li>
+      <li><strong>2. Assessment:</strong> Evaluating potential impact</li>
+      <li><strong>3. Acquisition:</strong> Develop internally, license, or acquire</li>
+      <li><strong>4. Integration:</strong> Incorporating into existing operations</li>
+      <li><strong>5. Transfer:</strong> Sharing across business units</li>
+    </ul>
+
+    <h4>Innovation Types:</h4>
+    <ul>
+      <li><strong>Incremental:</strong> Small improvements to existing products/processes</li>
+      <li><strong>Radical:</strong> Breakthrough changes creating new markets</li>
+      <li><strong>Disruptive (Christensen):</strong> Simple, affordable innovations displacing established competitors</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== SECTION C ==================== -->
+<div class="section-label">Section C - Case Study (15 Marks - Compulsory)</div>
+
+<!-- Case 1 -->
+<div class="card" data-sec="secC" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Case Study: Apple Inc. (2024) - Vision, Mission & Innovation <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">15m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>(a) How does Apple's vision & mission align with strategic management to maintain competitive advantages? (7-8m)</h4>
+    <p><strong>Vision: "To create the best products"</strong></p>
+    <ul>
+      <li><strong>Product Excellence:</strong> $26B+ R&D annually, every product sets benchmarks</li>
+      <li><strong>Differentiation Strategy:</strong> Premium pricing, not price competition</li>
+      <li><strong>Vertical Integration:</strong> Controls hardware + software (iOS, macOS) for seamless experience</li>
+    </ul>
+    <p><strong>Mission: "Best user experience through hardware + software + services"</strong></p>
+    <ul>
+      <li><strong>Ecosystem Strategy:</strong> iPhone, iPad, Mac, Watch work together. "Walled garden" = high switching costs</li>
+      <li><strong>Services:</strong> Apple Music, iCloud, TV+, Pay expand beyond hardware</li>
+      <li><strong>Retail:</strong> Apple Stores + Genius Bar provide direct customer experience</li>
+    </ul>
+    <p><strong>Competitive Advantages:</strong> 90%+ iPhone retention, premium pricing power, ecosystem lock-in, innovation leadership</p>
+    <div class="conclusion"><strong>SWOT:</strong> Strengths (brand, ecosystem, finance) | Weaknesses (high prices, iPhone dependency) | Opportunities (emerging markets, AR/VR) | Threats (Samsung, Google, regulations)</div>
+
+    <h4>(b) Role of continuous innovation in Apple's strategy? (7-8m)</h4>
+    <ul>
+      <li><strong>Creating Blue Oceans:</strong> iPod (2001), iPhone (2007), iPad (2010), Watch (2015), AirPods (2016) - each created entirely new categories</li>
+      <li><strong>Sustaining Differentiation:</strong> Annual upgrades, custom chips (M-series, A-series) that competitors can't match</li>
+      <li><strong>Building Blocks:</strong> Superior Innovation (patents, R&D) + Quality (Face ID, Retina) + Customer Responsiveness (health features)</li>
+      <li><strong>Value Chain Innovation:</strong> Custom chips (backward integration), "Shot on iPhone" marketing, software updates extending product life</li>
+      <li><strong>Services Diversification:</strong> Apple Music, TV+, Arcade, Pay = $85B+ revenue. Related diversification leveraging customer base.</li>
+    </ul>
+    <div class="conclusion">Innovation = Blue Ocean + Differentiation + Building Blocks + Diversification. Without it, Apple's premium pricing strategy collapses.</div>
+  </div>
+</div>
+
+<!-- Case 2 -->
+<div class="card" data-sec="secC" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Case Study: E*Trade (2023) - Business-Level Strategy Evolution <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">15m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>(a) How has E*Trade's business-level strategy changed over time? (7-8m)</h4>
+
+    <h4>Phase 1 - Cost Leadership (Early):</h4>
+    <ul>
+      <li>Low-cost disruptor vs traditional brokers (Merrill Lynch)</li>
+      <li>Online trades at $19.95 using Internet technology</li>
+      <li>Classic <span class="model-tag">Cost Leadership</span> strategy</li>
+    </ul>
+
+    <h4>Phase 2 - Threat from Lower-Cost Competitors (1999):</h4>
+    <ul>
+      <li>Suretrade, Ameritrade, DLJ offered $9.95 and $7.95</li>
+      <li>Pure cost leadership weakness: someone can always be cheaper</li>
+      <li>Rivalry intensified, competitive advantage unsustainable</li>
+    </ul>
+
+    <h4>Phase 3 - Combined Differentiation + Cost Leadership:</h4>
+    <ul>
+      <li>Superior software, more reliable</li>
+      <li>Financial research tools & real-time quotes</li>
+      <li>IPO access</li>
+      <li>Merged with Telebank for online banking</li>
+      <li>Created one-stop financial site = "Pay $19.95 but get much more value"</li>
+    </ul>
+    <div class="conclusion">Models: <span class="model-tag">Porter's Generic</span> Cost Leadership &rarr; Integrated Strategy | <span class="model-tag">Value Chain</span> Added value at multiple points | <span class="model-tag">Blue Ocean</span> Brokerage + banking + research = new space</div>
+
+    <h4>(b) Industry analysis & how E*Trade competed? (7-8m)</h4>
+    <h4>Porter's Five Forces on Online Brokerage:</h4>
+    <ul>
+      <li><strong>New Entrants:</strong> VERY HIGH - Internet eliminated barriers</li>
+      <li><strong>Rivalry:</strong> INTENSE - price wars ($19.95 &rarr; $7.95)</li>
+      <li><strong>Buyer Power:</strong> HIGH - easy switching, price-sensitive</li>
+      <li><strong>Substitutes:</strong> MODERATE - traditional brokers, mutual funds</li>
+      <li><strong>Supplier Power:</strong> LOW - tech widely available</li>
+    </ul>
+    <p><strong>Overall:</strong> Red Ocean - intense competition, price wars, shrinking margins.</p>
+
+    <h4>E*Trade's Response:</h4>
+    <ul>
+      <li><strong>Differentiation:</strong> Superior software that didn't crash during high volume</li>
+      <li><strong>Diversification:</strong> Research tools, real-time quotes, IPO access</li>
+      <li><strong>Horizontal Integration:</strong> Merged with Telebank for banking</li>
+      <li><strong>Creating Switching Costs:</strong> Banking + brokerage + research in one platform</li>
+    </ul>
+    <div class="conclusion"><strong>Building Blocks:</strong> Efficiency (Internet ops) + Quality (reliable platform) + Innovation (first banking + brokerage) + Customer Responsiveness (research tools)</div>
+  </div>
+</div>
+
+<!-- Case 3 -->
+<div class="card" data-sec="secC" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Case Study: Davis Service Group (2021) - Growth & Acquisition <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">15m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>(a) Ways a company can pursue growth strategy - examples from case (5m)</h4>
+    <ul>
+      <li><strong>Market Penetration:</strong> Sunlight was UK market leader, increased customers in existing locations. But UK market was mature.</li>
+      <li><strong>Market Development (PRIMARY):</strong> Acquired Berendsen to enter 7 European countries (Denmark, Sweden, Norway, Austria, Netherlands, Poland, Germany)</li>
+      <li><strong>Horizontal Integration (PRIMARY):</strong> Berendsen was a competitor at same value chain level. Combined market share, shared expertise, economies of scale.</li>
+      <li><strong>Product Development:</strong> Elliott (building systems) & HSS (tool hire) = diversification into related services</li>
+      <li><strong>Vertical Integration:</strong> Sunlight was partially vertically integrated - controlled cleaning & delivery processes</li>
+    </ul>
+
+    <h4>(b) How Berendsen acquisition was a good opportunity (5m)</h4>
+    <p><strong>Resources Davis Had:</strong></p>
+    <ul>
+      <li>Proven management systems, operational efficiency, financial strength (&pound;820M turnover), deep industry knowledge</li>
+    </ul>
+    <p><strong>Opportunities Berendsen Provided:</strong></p>
+    <ul>
+      <li>7 European countries instantly</li>
+      <li>Overcame mature UK market limitation</li>
+      <li>Synergies: Closed duplicates, consolidated management, cut HQ costs</li>
+      <li>Berendsen was underperforming - Davis could improve it</li>
+      <li>EU expansion (Poland 2003) + new safety regulations = new demand</li>
+    </ul>
+
+    <h4>(c) Where should Davis expand globally? (5m)</h4>
+    <ul>
+      <li><strong>Short-term: Eastern Europe</strong> (Romania, Czech Rep) - EU familiarity, lower risk, existing network extension</li>
+      <li><strong>Medium-term: Middle East</strong> (UAE, Saudi) - rapid industrialization, hospitality growth, premium contracts</li>
+      <li><strong>Long-term: Asia-Pacific</strong> (India) - massive market, "Make in India," but high investment needed</li>
+    </ul>
+    <div class="conclusion">Strategy: Replicate Berendsen approach - acquire local players, apply superior management systems. Use JVs for unfamiliar markets.</div>
+  </div>
+</div>
+
+<!-- Case Study Template -->
+<div class="card" data-sec="secC" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">How to Answer ANY New Case Study (Template) <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">15m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Step 1: Read the Case (3-4 min)</h4>
+    <ul>
+      <li>Identify company, industry, main challenge</li>
+      <li>Note key facts, numbers, events</li>
+      <li>Underline strategic decisions</li>
+    </ul>
+
+    <h4>Step 2: Sub-question (a) - Identify/Analyze (15 min)</h4>
+    <ul>
+      <li>List 4-5 key strategic issues</li>
+      <li>Link each to a concept: Competition &rarr; Porter's | Growth &rarr; Ansoff's | Internal &rarr; SWOT/Value Chain | External &rarr; PESTLE</li>
+    </ul>
+
+    <h4>Step 3: Sub-question (b) - Explain/Discuss (15 min)</h4>
+    <ul>
+      <li>Apply 2-3 strategic models</li>
+      <li>Structure: Model &rarr; Application &rarr; Evidence from case</li>
+    </ul>
+
+    <h4>Step 4: Sub-question (c) - Recommend (15 min)</h4>
+    <ul>
+      <li>3-4 specific, actionable recommendations</li>
+      <li>Each: Recommendation &rarr; Logic &rarr; Expected outcome</li>
+      <li>Consider short-term & long-term</li>
+    </ul>
+
+    <h4>Models You Can Apply to ANY Case:</h4>
+    <div style="margin-top:6px;">
+      <span class="model-tag">SWOT</span>
+      <span class="model-tag">Porter's Five Forces</span>
+      <span class="model-tag">PESTLE</span>
+      <span class="model-tag">BCG / GE Matrix</span>
+      <span class="model-tag">Value Chain</span>
+      <span class="model-tag">Ansoff's Matrix</span>
+      <span class="model-tag">Blue Ocean</span>
+      <span class="model-tag">Building Blocks</span>
+    </div>
+
+    <h4>Quick Theme Mapping:</h4>
+    <table>
+      <tr><th>Case Theme</th><th>Use Model</th></tr>
+      <tr><td>Facing competition</td><td>Porter's Five Forces</td></tr>
+      <tr><td>Growth direction</td><td>Ansoff Matrix, Expansion</td></tr>
+      <tr><td>Evaluating business units</td><td>BCG or GE Matrix</td></tr>
+      <tr><td>Internal strengths</td><td>SWOT, Value Chain</td></tr>
+      <tr><td>Environment changing</td><td>PESTLE, Strategic Control</td></tr>
+      <tr><td>Competitive advantage</td><td>Building Blocks</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+// Card expand/collapse - attach to header only, use touchend for mobile
+document.querySelectorAll('.card-header').forEach(function(header) {
+  header.addEventListener('click', function(e) {
+    e.stopPropagation();
+    e.preventDefault();
+    var card = this.parentElement;
+    if (card.classList.contains('open')) {
+      card.classList.remove('open');
+    } else {
+      card.classList.add('open');
+    }
+  });
+});
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var type = this.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    document.querySelectorAll('.card').forEach(function(card) {
+      if (type === 'all') {
+        card.style.display = '';
+      } else if (type === 'critical') {
+        card.style.display = card.dataset.pri === 'critical' ? '' : 'none';
+      } else {
+        card.style.display = card.dataset.sec === type ? '' : 'none';
+      }
+    });
+    document.querySelectorAll('.section-label').forEach(function(label) {
+      if (type === 'all' || type === 'critical') {
+        label.style.display = '';
+      } else if (type === 'secA') {
+        label.style.display = label.textContent.indexOf('Section A') !== -1 ? '' : 'none';
+      } else if (type === 'secB') {
+        label.style.display = label.textContent.indexOf('Section B') !== -1 ? '' : 'none';
+      } else if (type === 'secC') {
+        label.style.display = label.textContent.indexOf('Section C') !== -1 ? '' : 'none';
+      }
+    });
+  });
+});
+
+// Expand/collapse all
+var allOpen = false;
+document.querySelector('.expand-all').addEventListener('click', function(e) {
+  e.stopPropagation();
+  allOpen = !allOpen;
+  document.querySelectorAll('.card').forEach(function(card) {
+    if (card.style.display !== 'none') {
+      if (allOpen) {
+        card.classList.add('open');
+      } else {
+        card.classList.remove('open');
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
