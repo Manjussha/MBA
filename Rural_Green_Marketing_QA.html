@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rural & Green Marketing - Q&A</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0f1a0f;
+    color: #e0e0e0;
+    padding: 12px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #fff;
+    padding: 16px 8px;
+    background: linear-gradient(135deg, #1a2e1a, #163e21);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #2a4a2a;
+  }
+  h1 small { display: block; font-size: 0.7rem; color: #9bcf9b; margin-top: 4px; font-weight: normal; }
+  .exam-info {
+    background: #1a2e1a;
+    border: 1px solid #2a4a2a;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 0.75rem;
+    color: #a0d0a0;
+    text-align: center;
+  }
+  .exam-info strong { color: #7dd87d; }
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    position: sticky;
+    top: 0;
+    background: #0f1a0f;
+    padding: 8px 0;
+    z-index: 10;
+  }
+  .filter-btn {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #2a4a2a;
+    background: #1a2e1a;
+    color: #aaa;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active { background: #4caf50; color: #fff; border-color: #4caf50; }
+  .section-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #7dd87d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 18px 0 8px;
+    padding-left: 4px;
+  }
+  .priority-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .p-critical { background: #e94560; color: #fff; }
+  .p-high { background: #f5a623; color: #000; }
+  .p-medium { background: #4ecdc4; color: #000; }
+  .repeat-badge {
+    display: inline-block;
+    font-size: 0.55rem;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: #7dd87d;
+    color: #0f1a0f;
+    font-weight: 700;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .card {
+    background: #1a2e1a;
+    border: 1px solid #2a4a2a;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .card.open { border-color: #4caf50; }
+  .card-header {
+    padding: 14px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .card-header:active { background: #223d22; }
+  .q-text { font-size: 0.9rem; font-weight: 600; color: #fff; flex: 1; }
+  .q-marks { font-size: 0.7rem; color: #7dd87d; white-space: nowrap; font-weight: 700; }
+  .arrow {
+    font-size: 0.8rem;
+    color: #666;
+    transition: transform 0.3s;
+    margin-top: 3px;
+  }
+  .card.open .arrow { transform: rotate(90deg); color: #7dd87d; }
+  .card-body {
+    display: none;
+    padding: 0 16px 16px;
+    font-size: 0.82rem;
+    color: #ccc;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .card.open .card-body { display: block; }
+  .card-body h4 {
+    color: #7dd87d;
+    font-size: 0.82rem;
+    margin: 12px 0 6px;
+  }
+  .card-body h4:first-child { margin-top: 0; }
+  .card-body ul { padding-left: 18px; margin: 4px 0; }
+  .card-body li { margin-bottom: 3px; }
+  .card-body strong { color: #f0f0f0; }
+  .card-body .example {
+    background: #163e21;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin: 6px 0;
+    border-left: 3px solid #4caf50;
+    font-size: 0.78rem;
+  }
+  .card-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 0.75rem;
+  }
+  .card-body th {
+    background: #163e21;
+    color: #7dd87d;
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .card-body td { padding: 6px 8px; border-bottom: 1px solid #2a4a2a; }
+  .card-body .model-tag {
+    display: inline-block;
+    background: #163e21;
+    color: #4ecdc4;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    margin: 2px 2px;
+  }
+  .conclusion {
+    background: linear-gradient(135deg, #1a3a1a, #1e4a1e);
+    border: 1px solid #3a6a3a;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: #b0e0b0;
+  }
+  .expand-all {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #163e21;
+    color: #7dd87d;
+    border: 1px solid #2a4a2a;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .vs-table td:first-child { color: #7dd87d; font-weight: 600; }
+  .memory-hook {
+    background: #2a1a3a;
+    border: 1px dashed #a070d0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin: 8px 0;
+    font-size: 0.78rem;
+    color: #d0b0f0;
+  }
+  .memory-hook strong { color: #e0c0ff; }
+</style>
+</head>
+<body>
+
+<h1>Rural & Green Marketing
+  <small>MBA 3rd Sem | Paper 62225 | 70 Marks | Q&A Cards</small>
+</h1>
+
+<div class="exam-info">
+  <strong>Exam:</strong> April 16, 2026 (Thursday) &middot; <strong>Time:</strong> 10 AM - 1 PM &middot; <strong>Duration:</strong> 3 hrs<br>
+  Section A: 5&times;5=25 &middot; Section B: 3&times;10=30 &middot; Section C: 1&times;15=15
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="secA">Sec A (5m)</button>
+  <button class="filter-btn" data-filter="secB">Sec B (10m)</button>
+  <button class="filter-btn" data-filter="secC">Sec C (15m)</button>
+  <button class="filter-btn" data-filter="critical">Critical</button>
+</div>
+
+<button class="expand-all">Expand / Collapse All</button>
+
+<!-- ==================== SECTION A ==================== -->
+<div class="section-label">Section A - 5 Marks Each (Answer any 5 of 7)</div>
+
+<!-- Q1 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q1. Define rural marketing and explain its scope. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p><strong>Rural Marketing</strong> = Process of developing, pricing, promoting, and distributing products/services targeted at rural populations. In India, rural = ~65% of population (~900 million people).</p>
+
+    <h4>Scope - The 3 Flows</h4>
+
+    <h4>1. Rural to Urban (R-U)</h4>
+    <ul>
+      <li>Agricultural produce from villages to cities</li>
+      <li>Dairy, fruits, vegetables, handicrafts, cotton</li>
+    </ul>
+    <div class="example">Example: Amul collects milk from 3.6 million rural farmers and sells it in urban markets</div>
+
+    <h4>2. Urban to Rural (U-R)</h4>
+    <ul>
+      <li>Consumer goods, durables, services from cities to villages</li>
+      <li>FMCG, tractors, fertilizers, telecom, appliances</li>
+    </ul>
+    <div class="example">Example: HUL selling shampoo sachets, Lifebuoy soap in villages</div>
+
+    <h4>3. Rural to Rural (R-R)</h4>
+    <ul>
+      <li>Products exchanged between rural areas</li>
+      <li>Agricultural tools, cattle, seeds, local handicrafts</li>
+    </ul>
+    <div class="example">Example: Farm equipment traded between neighboring villages at weekly haats</div>
+
+    <h4>Key Characteristics</h4>
+    <ul>
+      <li>Large, scattered population (65% of India, 6.4 lakh villages)</li>
+      <li>Low literacy and purchasing power</li>
+      <li>Seasonal demand (linked to harvest)</li>
+      <li>Diverse cultures and 22+ languages</li>
+      <li>Inadequate infrastructure</li>
+      <li>Growing digital penetration (Jio effect)</li>
+    </ul>
+
+    <div class="memory-hook"><strong>Memory hook:</strong> "R-U, U-R, R-R" = three arrows covering full scope</div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q2. Compare rural and urban markets in terms of purchasing pattern. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <table class="vs-table">
+      <tr><th>Basis</th><th>Rural</th><th>Urban</th></tr>
+      <tr><td>Income</td><td>Low, irregular, seasonal</td><td>Higher, regular, salaried</td></tr>
+      <tr><td>Purchasing Power</td><td>Limited, price-sensitive</td><td>Higher, quality-conscious</td></tr>
+      <tr><td>Brand Awareness</td><td>Low, word-of-mouth</td><td>High, advertising-driven</td></tr>
+      <tr><td>Product Preference</td><td>Functional, small packs</td><td>Premium, lifestyle</td></tr>
+      <tr><td>Buying Frequency</td><td>Bulk post-harvest, weekly haats</td><td>Regular, frequent</td></tr>
+      <tr><td>Decision Making</td><td>Family/community influenced</td><td>Individual/couple</td></tr>
+      <tr><td>Payment</td><td>Cash-dominant (shifting UPI)</td><td>Digital, cards, EMI, BNPL</td></tr>
+      <tr><td>Distribution</td><td>Haats, melas, kirana</td><td>Supermarkets, malls, e-com</td></tr>
+      <tr><td>Media</td><td>Radio, TV, mobile, van campaigns</td><td>Digital, social media, print</td></tr>
+      <tr><td>Demand Pattern</td><td>Seasonal (harvest peak)</td><td>Consistent year-round</td></tr>
+    </table>
+    <div class="conclusion"><strong>Key insight:</strong> Rural income is tied to Rabi/Kharif harvests - peak spending Oct-Nov and Mar-Apr. Urban demand is flat year-round.</div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q3. Discuss common pricing policies for rural markets. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>1. Low Unit Price (Sachet Strategy)</h4>
+    <ul>
+      <li>Small affordable packs (Rs. 1, 2, 5 sachets)</li>
+      <li>Reduces upfront cash burden</li>
+    </ul>
+    <div class="example">Chik Shampoo Rs.1, Parle-G Rs.5 pack, Nescafe Rs.2 sachet</div>
+
+    <h4>2. Value-for-Money Pricing</h4>
+    <ul>
+      <li>Maximum utility at lowest price</li>
+      <li>Focus on essential features, strip frills</li>
+    </ul>
+    <div class="example">Jio Rs.149 plan - data + calls, no frills</div>
+
+    <h4>3. Penetration Pricing</h4>
+    <ul>
+      <li>Low initial prices to capture market share fast</li>
+      <li>Raise prices after building loyalty</li>
+    </ul>
+    <div class="example">Nirma Detergent priced 1/3 of Surf, captured rural mass market</div>
+
+    <h4>4. Psychological Pricing</h4>
+    <ul>
+      <li>Rs. 99, 199, 499 (below round numbers)</li>
+      <li>"Sasta aur achha" positioning</li>
+    </ul>
+
+    <h4>5. Bundle Pricing</h4>
+    <ul>
+      <li>Multiple products at combined discount</li>
+    </ul>
+    <div class="example">Combo packs of soap + shampoo at Rs.49</div>
+
+    <h4>6. Seasonal/Harvest Pricing</h4>
+    <ul>
+      <li>Promotions aligned with harvest seasons and festivals</li>
+      <li>Diwali, Pongal, Baisakhi offers</li>
+    </ul>
+    <div class="example">Mahindra tractor discounts during Diwali; Hero bikes festival schemes</div>
+
+    <div class="memory-hook"><strong>Memory hook:</strong> "Sachet Value Penetrates Psychology, Bundles Seasons"</div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q4. What is the significance of profiling the rural consumer? <span class="priority-badge p-high">HIGH</span><span class="repeat-badge">BOTH YEARS</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p><strong>Rural Consumer Profiling</strong> = Analyzing demographic, psychographic, and behavioral characteristics of rural consumers.</p>
+
+    <h4>Significance</h4>
+
+    <h4>1. Product Design</h4>
+    <ul>
+      <li>Understanding needs helps design appropriate products</li>
+      <li>Small, durable, multi-functional</li>
+    </ul>
+    <div class="example">Nokia's torch-equipped phones for power-cut areas; Godrej Chotukool</div>
+
+    <h4>2. Effective Communication</h4>
+    <ul>
+      <li>Knowing literacy levels helps choose right media</li>
+      <li>Local language, cultural symbols, visuals</li>
+    </ul>
+    <div class="example">Dabur using regional language ads (Bhojpuri, Tamil)</div>
+
+    <h4>3. Pricing Strategy</h4>
+    <ul>
+      <li>Understanding income patterns sets right prices</li>
+      <li>Sachet strategy emerged from rural income insight</li>
+    </ul>
+
+    <h4>4. Distribution Planning</h4>
+    <ul>
+      <li>Geographic spread drives network design</li>
+      <li>Hub-and-spoke, van operations</li>
+    </ul>
+    <div class="example">HUL Project Shakti - village women as micro-distributors</div>
+
+    <h4>5. Market Segmentation</h4>
+    <ul>
+      <li>Enables effective segmentation of diverse rural market</li>
+      <li>Different strategies for BOP, middle, aspirational groups</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="card" data-sec="secA" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q5. Explain the concept of BOP portrait in rural marketing. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p><strong>BOP (Bottom of the Pyramid)</strong> = Largest but poorest socioeconomic group - approximately <strong>4 billion people</strong> globally living on less than $2/day. In India, ~800 million people.</p>
+
+    <h4>1. BOP Characteristics</h4>
+    <ul>
+      <li>Low income but <strong>huge collective purchasing power</strong></li>
+      <li>Price-sensitive, value-conscious</li>
+      <li>Strong community bonds and trust networks</li>
+      <li>Limited access to formal markets and financial services</li>
+    </ul>
+
+    <h4>2. C.K. Prahalad's BOP Approach (2004)</h4>
+    <ul>
+      <li>Book: <strong>"Fortune at the Bottom of the Pyramid"</strong></li>
+      <li>BOP is not just consumers but also <strong>producers and entrepreneurs</strong></li>
+      <li>Companies can serve BOP profitably while creating social impact</li>
+    </ul>
+
+    <h4>3. Marketing to BOP - The 4 A's Framework</h4>
+    <table>
+      <tr><th>A</th><th>Question</th><th>Example</th></tr>
+      <tr><td><strong>Awareness</strong></td><td>Does she know it?</td><td>Dabur regional ads</td></tr>
+      <tr><td><strong>Access</strong></td><td>Can she reach it?</td><td>HUL Shakti Ammas</td></tr>
+      <tr><td><strong>Affordability</strong></td><td>Can she pay?</td><td>Chik Rs.1 sachet</td></tr>
+      <tr><td><strong>Availability</strong></td><td>Is it in stock?</td><td>ITC e-Choupal</td></tr>
+    </table>
+
+    <h4>4. Successful BOP Examples in India</h4>
+    <div class="example">
+      <strong>Jio:</strong> Affordable smartphones + Rs.149 data plans<br>
+      <strong>Amul:</strong> Cooperative model empowering rural dairy farmers<br>
+      <strong>ITC e-Choupal:</strong> Fair prices for farmers + product distribution<br>
+      <strong>Godrej Chotukool:</strong> Rs.3,250 portable fridge for rural homes
+    </div>
+
+    <div class="memory-hook"><strong>Memory hook:</strong> "Know - Reach - Pay - Stock" = 4 A's</div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q6. Discuss the role of government initiatives in promoting green marketing. <span class="priority-badge p-high">HIGH</span><span class="repeat-badge">BOTH YEARS</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>1. Regulatory Framework</h4>
+    <ul>
+      <li>Environment Protection Act (1986)</li>
+      <li>BEE star ratings for appliances</li>
+      <li>Plastic Waste Management Rules (2016)</li>
+      <li>Extended Producer Responsibility (EPR) for e-waste</li>
+    </ul>
+
+    <h4>2. Financial Incentives</h4>
+    <ul>
+      <li>Subsidies for solar, EVs, green energy</li>
+      <li>FAME scheme for electric vehicles</li>
+      <li>Tax benefits for green practices</li>
+      <li>Priority lending for green projects</li>
+    </ul>
+
+    <h4>3. Awareness Programs</h4>
+    <ul>
+      <li>Swachh Bharat Mission</li>
+      <li>National Mission for Sustainable Agriculture</li>
+      <li>Environmental education in curriculum</li>
+    </ul>
+
+    <h4>4. Green Certification</h4>
+    <ul>
+      <li>GRIHA for green buildings</li>
+      <li>BIS eco-mark for green products</li>
+      <li>FSSAI organic certification</li>
+    </ul>
+
+    <h4>5. Infrastructure Development</h4>
+    <ul>
+      <li>National Solar Mission</li>
+      <li>Smart Cities Mission</li>
+      <li>EV charging infrastructure</li>
+      <li>Green corridors for renewable energy</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="card" data-sec="secA" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q7. What is the role of NGOs in rural marketing? <span class="priority-badge p-high">HIGH</span><span class="repeat-badge">BOTH YEARS</span></span>
+    <span class="q-marks">5m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>1. Market Linkage</h4>
+    <ul>
+      <li>Connect rural producers with urban markets</li>
+      <li>Eliminate middlemen, ensure fair prices</li>
+    </ul>
+    <div class="example">SEWA (Self Employed Women's Association) helping women artisans sell products</div>
+
+    <h4>2. Awareness and Education</h4>
+    <ul>
+      <li>Educate rural consumers about product quality, health, hygiene</li>
+      <li>Financial literacy programs</li>
+    </ul>
+    <div class="example">Pratham's education initiatives across rural India</div>
+
+    <h4>3. Distribution Support</h4>
+    <ul>
+      <li>NGOs have deep rural networks</li>
+      <li>Serve as distribution partners for companies</li>
+    </ul>
+    <div class="example">BRAC's community health workers distributing health products</div>
+
+    <h4>4. Microfinance and Credit</h4>
+    <ul>
+      <li>Provide micro-loans enabling rural purchases</li>
+      <li>Self-Help Groups (SHGs) create collective purchasing power</li>
+    </ul>
+    <div class="example">Grameen Bank model - micro-credit for rural entrepreneurs</div>
+
+    <h4>5. Advocacy and Policy</h4>
+    <ul>
+      <li>Advocate for rural consumer rights</li>
+      <li>Push for better infrastructure, fair trade policies</li>
+      <li>Bridge gap between govt schemes and rural beneficiaries</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== SECTION B ==================== -->
+<div class="section-label">Section B - 10 Marks Each (Answer any 3 of 4)</div>
+
+<!-- Q8 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q8. Explain the principles of green marketing and their business implications. <span class="priority-badge p-critical">CRITICAL</span><span class="repeat-badge">BOTH YEARS</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p><strong>Green Marketing</strong> = Selling products/services based on environmental benefits throughout their lifecycle.</p>
+
+    <h4>Principle 1: Eco-Design / Sustainable Product Design</h4>
+    <ul>
+      <li>Minimize environmental impact across lifecycle</li>
+      <li>Recyclable, biodegradable, non-toxic materials</li>
+    </ul>
+    <div class="example">Tesla built entire brand on eco-design<br><strong>Implication:</strong> Higher R&D costs but long-term competitive advantage</div>
+
+    <h4>Principle 2: Transparency and Honesty</h4>
+    <ul>
+      <li>Truthful environmental claims (avoid "greenwashing")</li>
+      <li>Verifiable data, credible eco-labels</li>
+    </ul>
+    <div class="example">Volkswagen Dieselgate - fake emissions claims caused billions in damage<br><strong>Implication:</strong> Builds trust; greenwashing causes massive reputation damage</div>
+
+    <h4>Principle 3: Consumer Education</h4>
+    <ul>
+      <li>Educate consumers about environmental issues</li>
+      <li>Explain the product's environmental contribution</li>
+    </ul>
+    <div class="example">Patagonia's "Don't Buy This Jacket" campaign increased sales by creating informed advocates</div>
+
+    <h4>Principle 4: Sustainable Pricing</h4>
+    <ul>
+      <li>Competitive pricing; avoid excessive green premiums</li>
+      <li>Consider total cost of ownership</li>
+    </ul>
+    <div class="example">ITC Classmate uses recycled paper at competitive prices<br><strong>Implication:</strong> Balance premium positioning with accessibility</div>
+
+    <h4>Principle 5: Green Supply Chain</h4>
+    <ul>
+      <li>Sustainability across entire supply chain</li>
+      <li>Environmental standards for suppliers, local sourcing</li>
+    </ul>
+    <div class="example"><strong>Implication:</strong> Restructuring needed but long-term cost reduction</div>
+
+    <h4>Principle 6: Stakeholder Engagement</h4>
+    <ul>
+      <li>Involve employees, communities, government</li>
+      <li>Collaborate with NGOs and environmental organizations</li>
+    </ul>
+
+    <h4>Principle 7: Regulatory Compliance</h4>
+    <ul>
+      <li>Meet/exceed environmental laws</li>
+      <li>Adopt ISO 14001 for Environmental Management</li>
+    </ul>
+
+    <div class="conclusion">
+      <strong>Business Implications Summary:</strong><br>
+      &bull; Higher initial investment, lower long-term costs<br>
+      &bull; Growing market demand ($150 billion globally)<br>
+      &bull; Competitive differentiation<br>
+      &bull; Enhanced brand image and reputation
+    </div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q9. Evaluate benefits and challenges of CSR in rural and green marketing. <span class="priority-badge p-critical">CRITICAL</span><span class="repeat-badge">BOTH YEARS</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>BENEFITS</h4>
+
+    <h4>1. Brand Building and Trust</h4>
+    <ul>
+      <li>CSR in rural areas creates strong brand recall</li>
+      <li>Rural consumers trust community-contributing brands</li>
+    </ul>
+    <div class="example">ITC e-Choupal built massive loyalty with 4 million+ farmers</div>
+
+    <h4>2. Market Development</h4>
+    <ul>
+      <li>CSR creates purchasing power by improving livelihoods</li>
+      <li>Education programs create future consumers</li>
+    </ul>
+    <div class="example">HUL Shakti empowered 1.35 lakh women + created distribution</div>
+
+    <h4>3. Sustainable Supply Chain</h4>
+    <ul>
+      <li>Agriculture CSR ensures sustainable raw materials</li>
+    </ul>
+    <div class="example">Nestle's dairy development program in Punjab</div>
+
+    <h4>4. Competitive Advantage</h4>
+    <ul>
+      <li>Strong CSR differentiates in rural markets</li>
+      <li>First-mover advantage builds lasting relationships</li>
+    </ul>
+
+    <h4>5. Environmental Sustainability</h4>
+    <ul>
+      <li>Green CSR reduces environmental impact</li>
+    </ul>
+    <div class="example">ITC's social forestry program</div>
+
+    <h4>6. Government Support</h4>
+    <ul>
+      <li>Favorable regulatory treatment</li>
+      <li>Easier approvals and licenses</li>
+    </ul>
+
+    <h4>CHALLENGES</h4>
+
+    <h4>1. High Costs</h4>
+    <ul>
+      <li>Significant investment, uncertain returns</li>
+      <li>2% of net profits mandated under Companies Act 2013</li>
+    </ul>
+
+    <h4>2. Infrastructure Gaps</h4>
+    <ul>
+      <li>Poor roads, connectivity in rural areas</li>
+      <li>Difficult to implement and monitor</li>
+    </ul>
+
+    <h4>3. Measurement Difficulties</h4>
+    <ul>
+      <li>Hard to quantify social impact</li>
+      <li>Lack of standardized metrics</li>
+    </ul>
+
+    <h4>4. Greenwashing Risk</h4>
+    <ul>
+      <li>Consumer skepticism about corporate motives</li>
+      <li>Backlash if claims are false</li>
+    </ul>
+
+    <h4>5. Cultural Sensitivity</h4>
+    <ul>
+      <li>Diverse cultures across rural India</li>
+      <li>One-size-fits-all approach fails</li>
+    </ul>
+
+    <h4>6. Sustainability of Programs</h4>
+    <ul>
+      <li>Many are short-term</li>
+      <li>Dependency creation in communities</li>
+    </ul>
+
+    <h4>7. Scale Challenges</h4>
+    <ul>
+      <li>Scaling across diverse regions is difficult</li>
+      <li>Regional variations need different approaches</li>
+    </ul>
+
+    <div class="conclusion"><strong>Verdict:</strong> Benefits outweigh challenges when CSR is long-term, culturally sensitive, and measurable. Companies like ITC, HUL, Tata prove the model works.</div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q10. Discuss the concept of e-rural marketing with Indian examples. <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p><strong>E-Rural Marketing</strong> = Use of electronic/digital platforms to market in rural areas, leveraging technology to overcome barriers of distance and infrastructure.</p>
+
+    <h4>1. ITC e-Choupal</h4>
+    <ul>
+      <li>Internet kiosks in villages (6,100 e-Choupals, 35,000 villages)</li>
+      <li>Farmers access real-time prices, weather, agri knowledge</li>
+      <li>Eliminates middlemen; farmers sell directly at better prices</li>
+      <li>Two-way channel: ITC sells products through same network</li>
+    </ul>
+    <div class="example">Impact: 4 million+ farmers benefited across India</div>
+
+    <h4>2. HUL Project Shakti</h4>
+    <ul>
+      <li>Rural women (Shakti Ammas) as micro-entrepreneurs</li>
+      <li>Each serves 6-10 villages, earning Rs.10,000-25,000/month</li>
+      <li>1.35 lakh+ Shakti Ammas across 18 states</li>
+      <li>Mobile app (Shikhar) for order placement and tracking</li>
+    </ul>
+
+    <h4>3. Amazon Saheli Program</h4>
+    <ul>
+      <li>Women entrepreneurs in rural areas sell on Amazon</li>
+      <li>Training in digital marketing, product listing, e-commerce</li>
+      <li>Access to Amazon's vast customer base</li>
+    </ul>
+
+    <h4>4. Reliance Jio</h4>
+    <ul>
+      <li>Affordable smartphones (JioPhone) and data plans</li>
+      <li>JioMart for online grocery in tier 2-3 and rural areas</li>
+      <li>Digital payment through JioPay</li>
+    </ul>
+
+    <h4>5. Ninjacart</h4>
+    <ul>
+      <li>Connects farmers directly with retailers/restaurants</li>
+      <li>Technology for supply chain optimization</li>
+      <li>Reduces food waste, operates in 6+ cities, 10,000+ farmers</li>
+    </ul>
+
+    <h4>Challenges and Solutions</h4>
+    <table>
+      <tr><th>Challenge</th><th>Solution</th></tr>
+      <tr><td>Digital Literacy</td><td>Voice-based interfaces, vernacular apps</td></tr>
+      <tr><td>Connectivity</td><td>Offline-capable apps, low-bandwidth</td></tr>
+      <tr><td>Trust</td><td>Cash-on-delivery, local language</td></tr>
+      <tr><td>Last-mile</td><td>Local stores, India Post partnership</td></tr>
+    </table>
+
+    <div class="conclusion"><strong>Conclusion:</strong> E-rural marketing is the future. Jio effect + smartphone penetration + UPI revolution have unlocked 900M rural consumers.</div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="card" data-sec="secB" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q11. What is the Rural Market Paradox? How should marketers address it? <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p><strong>Rural Market Paradox</strong> = Despite having 65% of India's population and enormous market potential, rural markets remain underserved and difficult to penetrate profitably.</p>
+
+    <h4>The 5 Contradictions</h4>
+    <table>
+      <tr><th>Rural HAS</th><th>Rural LACKS</th></tr>
+      <tr><td>Huge population (900M+)</td><td>Low per-capita income</td></tr>
+      <tr><td>Growing aspirations</td><td>Limited purchasing power</td></tr>
+      <tr><td>Rising media access</td><td>Low literacy</td></tr>
+      <tr><td>Vast geography</td><td>Poor infrastructure</td></tr>
+      <tr><td>High market potential</td><td>High cost-to-serve</td></tr>
+    </table>
+
+    <h4>How Marketers Should Address It</h4>
+
+    <h4>1. Innovative Product Design</h4>
+    <ul>
+      <li>Design specifically for rural needs</li>
+      <li>Smaller, durable, multi-functional</li>
+    </ul>
+    <div class="example">Godrej Chotukool - Rs.3,250 portable battery-powered fridge</div>
+
+    <h4>2. Affordable Pricing</h4>
+    <ul>
+      <li>Sachet economy (Rs. 1-5 packs)</li>
+      <li>EMI options through microfinance</li>
+      <li>Pay-per-use models</li>
+    </ul>
+
+    <h4>3. Creative Distribution</h4>
+    <ul>
+      <li>Hub-and-spoke models</li>
+      <li>Partnership with local entrepreneurs</li>
+      <li>Mobile vans and weekly haats</li>
+      <li>Leveraging India Post network</li>
+    </ul>
+    <div class="example">HUL Project Shakti - 1.35 lakh women distributors</div>
+
+    <h4>4. Localized Communication</h4>
+    <ul>
+      <li>Regional language advertising</li>
+      <li>Local influencers and opinion leaders</li>
+      <li>Wall paintings, puppet shows, van campaigns</li>
+      <li>Radio and mobile as primary media</li>
+    </ul>
+
+    <h4>5. Technology Leverage</h4>
+    <ul>
+      <li>Mobile commerce and digital payments</li>
+      <li>WhatsApp-based ordering</li>
+      <li>Vernacular content and voice search</li>
+    </ul>
+    <div class="example">JioMart's WhatsApp-based ordering system</div>
+
+    <h4>6. Collaborative Models</h4>
+    <ul>
+      <li>Partner with NGOs, SHGs, cooperatives</li>
+      <li>Government scheme tie-ups</li>
+      <li>PPP (Public-Private Partnership) models</li>
+    </ul>
+
+    <div class="memory-hook"><strong>Memory hook:</strong> "Design, Discount, Deliver, Dialogue, Digital, Dost" (6 D's)</div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="card" data-sec="secB" data-pri="high">
+  <div class="card-header">
+    <span class="q-text">Q12. Explain the four system conditions for sustainability. <span class="priority-badge p-high">HIGH</span></span>
+    <span class="q-marks">10m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <p>The <strong>Four System Conditions for Sustainability</strong> were developed by <strong>Karl-Henrik Robert</strong> as part of <strong>The Natural Step Framework</strong>.</p>
+
+    <h4>Condition 1: Reduce dependence on fossil fuels and metals</h4>
+    <ul>
+      <li>Nature is not subject to systematically increasing concentrations of substances extracted from earth's crust</li>
+      <li>Reduce mining, oil drilling, heavy metal use</li>
+      <li>Shift to renewable energy sources</li>
+    </ul>
+    <div class="example">Companies switching to solar power; reducing plastic use</div>
+
+    <h4>Condition 2: Reduce dependence on synthetic chemicals</h4>
+    <ul>
+      <li>Nature is not subject to increasing concentrations of substances produced by society</li>
+      <li>Reduce/eliminate persistent chemicals, pesticides</li>
+      <li>Use biodegradable alternatives</li>
+    </ul>
+    <div class="example">Organic farming; ban on single-use plastics</div>
+
+    <h4>Condition 3: Reduce destruction of natural habitats</h4>
+    <ul>
+      <li>Nature is not subject to systematic physical degradation</li>
+      <li>Protect forests, wetlands, biodiversity</li>
+      <li>Sustainable harvesting and land use</li>
+    </ul>
+    <div class="example">FSC-certified paper; sustainable forestry programs</div>
+
+    <h4>Condition 4: Meet human needs efficiently and fairly</h4>
+    <ul>
+      <li>People are not subject to conditions that undermine their capacity to meet needs</li>
+      <li>Fair wages, safe working conditions</li>
+      <li>Equitable distribution of wealth</li>
+    </ul>
+    <div class="example">Fair trade products; living wage initiatives</div>
+
+    <h4>Business Application</h4>
+    <ul>
+      <li>Audit operations against all four conditions</li>
+      <li>Identify areas of violation</li>
+      <li>Develop strategies to move toward compliance</li>
+      <li>Set measurable targets for each condition</li>
+      <li>Report progress transparently</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== SECTION C ==================== -->
+<div class="section-label">Section C - Case Study (15 Marks, Compulsory)</div>
+
+<!-- Q13 -->
+<div class="card" data-sec="secC" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Q13. Case Study Preparation Framework <span class="priority-badge p-critical">CRITICAL</span></span>
+    <span class="q-marks">15m</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <h4>Past Case Patterns</h4>
+    <ul>
+      <li><strong>2024:</strong> ABC Corporation - eco-friendly cleaning products in rural markets</li>
+      <li><strong>2025:</strong> ITC Limited e-Choupal - rural marketing, sustainability, green practices</li>
+    </ul>
+
+    <h4>Common Sub-questions</h4>
+    <ul>
+      <li>Develop marketing plan for rural areas</li>
+      <li>Product mix strategy for rural consumers</li>
+      <li>Digital marketing strategy for rural reach</li>
+      <li>Success factors for sustainable rural practices</li>
+    </ul>
+
+    <h4>Models to Apply</h4>
+    <div>
+      <span class="model-tag">4 A's Framework</span>
+      <span class="model-tag">STP for Rural</span>
+      <span class="model-tag">Green Marketing Mix</span>
+      <span class="model-tag">CSR Integration</span>
+      <span class="model-tag">e-Rural Framework</span>
+      <span class="model-tag">Rural Paradox 6 D's</span>
+    </div>
+
+    <h4>Case Study Answer Template</h4>
+    <ol>
+      <li><strong>Summarize the case</strong> (1-2 lines) - what's the company doing, what's the challenge</li>
+      <li><strong>Identify core issues</strong> - which rural/green marketing concepts apply</li>
+      <li><strong>Apply framework</strong> - use 4A's, STP, or Green Principles explicitly</li>
+      <li><strong>Recommend strategy</strong> - product/price/place/promotion for rural context</li>
+      <li><strong>Support with examples</strong> - cite HUL Shakti, ITC e-Choupal, Amul, Jio</li>
+      <li><strong>Conclude</strong> - expected outcome, risks, success metrics</li>
+    </ol>
+
+    <h4>Key Examples to Memorize</h4>
+    <table>
+      <tr><th>Company</th><th>Rural/Green Strategy</th></tr>
+      <tr><td>ITC e-Choupal</td><td>Digital kiosks, 6,100 villages, 4M+ farmers</td></tr>
+      <tr><td>HUL Shakti</td><td>1.35L women distributors, 18 states</td></tr>
+      <tr><td>Amul</td><td>Cooperative, 3.6M dairy farmers</td></tr>
+      <tr><td>Jio</td><td>Rs.149 plan, vernacular content, JioMart</td></tr>
+      <tr><td>Godrej Chotukool</td><td>Rs.3,250 battery fridge, rural-first design</td></tr>
+      <tr><td>Ninjacart</td><td>Farm-to-retail tech, 10K+ farmers</td></tr>
+      <tr><td>Nirma</td><td>Penetration pricing, 1/3 of Surf price</td></tr>
+      <tr><td>Tesla</td><td>Eco-design, green brand (global example)</td></tr>
+      <tr><td>Patagonia</td><td>Consumer education ("Don't Buy This Jacket")</td></tr>
+    </table>
+
+    <div class="conclusion"><strong>Pro tip:</strong> Always name-drop 2-3 real Indian companies in the case answer. Examiners reward specific examples over generic theory.</div>
+  </div>
+</div>
+
+<!-- ==================== REVISION CHECKLIST ==================== -->
+<div class="section-label">Final Revision Checklist</div>
+
+<div class="card" data-sec="all" data-pri="critical">
+  <div class="card-header">
+    <span class="q-text">Quick Priority Matrix - What to Focus On <span class="priority-badge p-critical">MUST READ</span></span>
+    <span class="q-marks">ALL</span>
+    <span class="arrow">&#9654;</span>
+  </div>
+  <div class="card-body">
+    <table>
+      <tr><th>Topic</th><th>Priority</th><th>Marks</th></tr>
+      <tr><td>CSR in Rural & Green Marketing</td><td>VERY HIGH</td><td>10</td></tr>
+      <tr><td>e-Rural Marketing (examples)</td><td>VERY HIGH</td><td>10</td></tr>
+      <tr><td>Green Marketing Principles</td><td>VERY HIGH</td><td>10</td></tr>
+      <tr><td>Case Study (Indian company)</td><td>VERY HIGH</td><td>15</td></tr>
+      <tr><td>Rural Market Paradox</td><td>HIGH</td><td>10</td></tr>
+      <tr><td>BOP + 4 A's Framework</td><td>HIGH</td><td>5</td></tr>
+      <tr><td>Rural vs Urban Markets</td><td>HIGH</td><td>5</td></tr>
+      <tr><td>Rural Consumer Profiling</td><td>HIGH</td><td>5</td></tr>
+      <tr><td>Govt/NGO Role</td><td>HIGH</td><td>5</td></tr>
+      <tr><td>Pricing for Rural Markets</td><td>HIGH</td><td>5</td></tr>
+      <tr><td>Sustainability Conditions</td><td>MEDIUM</td><td>5-10</td></tr>
+    </table>
+
+    <div class="conclusion">
+      <strong>Exam strategy:</strong><br>
+      &bull; Section A: Pick the 5 questions you know best (avoid 2 that feel weak)<br>
+      &bull; Section B: CSR + Green Principles + e-Rural = 30 marks almost guaranteed<br>
+      &bull; Section C: Apply 4 A's framework to any case + cite 2-3 Indian companies<br>
+      &bull; Target: 55+/70 (80%)
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.card-header').forEach(function(header) {
+  header.addEventListener('click', function(e) {
+    e.stopPropagation();
+    e.preventDefault();
+    var card = this.parentElement;
+    if (card.classList.contains('open')) {
+      card.classList.remove('open');
+    } else {
+      card.classList.add('open');
+    }
+  });
+});
+
+document.querySelectorAll('.filter-btn').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    var type = this.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    document.querySelectorAll('.card').forEach(function(card) {
+      if (type === 'all') {
+        card.style.display = '';
+      } else if (type === 'critical') {
+        card.style.display = card.dataset.pri === 'critical' ? '' : 'none';
+      } else {
+        card.style.display = card.dataset.sec === type ? '' : 'none';
+      }
+    });
+    document.querySelectorAll('.section-label').forEach(function(label) {
+      if (type === 'all' || type === 'critical') {
+        label.style.display = '';
+      } else if (type === 'secA') {
+        label.style.display = label.textContent.indexOf('Section A') !== -1 ? '' : 'none';
+      } else if (type === 'secB') {
+        label.style.display = label.textContent.indexOf('Section B') !== -1 ? '' : 'none';
+      } else if (type === 'secC') {
+        label.style.display = label.textContent.indexOf('Section C') !== -1 ? '' : 'none';
+      }
+    });
+  });
+});
+
+var allOpen = false;
+document.querySelector('.expand-all').addEventListener('click', function(e) {
+  e.stopPropagation();
+  allOpen = !allOpen;
+  document.querySelectorAll('.card').forEach(function(card) {
+    if (card.style.display !== 'none') {
+      if (allOpen) {
+        card.classList.add('open');
+      } else {
+        card.classList.remove('open');
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
