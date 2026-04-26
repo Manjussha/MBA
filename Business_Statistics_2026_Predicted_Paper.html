@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Statistics — 2026 Predicted Paper + Full Answers</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.75; color: #1a1a1a; background: #f0f2f5; padding: 16px; max-width: 980px; margin: 0 auto; }
+
+header { background: linear-gradient(135deg, #0d47a1 0%, #00695c 100%); color: white; padding: 22px 20px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+header h1 { font-size: 1.55em; margin-bottom: 6px; }
+header p { font-size: 0.9em; opacity: 0.9; }
+.meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.meta span { background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 20px; font-size: 0.82em; font-weight: 500; }
+
+.exam-box { background: white; border: 2px solid #0d47a1; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; }
+.exam-box h2 { color: #0d47a1; font-size: 1em; margin-bottom: 10px; }
+.exam-box table { width: 100%; font-size: 0.9em; border-collapse: collapse; }
+.exam-box td { padding: 6px 8px; border-bottom: 1px solid #eee; }
+.exam-box td:first-child { font-weight: 600; width: 40%; }
+
+.forecast { background: white; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+.forecast h3 { color: #0d47a1; margin-bottom: 12px; }
+.forecast table { width: 100%; font-size: 0.87em; border-collapse: collapse; }
+.forecast td, .forecast th { padding: 7px 10px; border: 1px solid #e0e0e0; }
+.forecast th { background: #e3f2fd; color: #0d47a1; font-weight: 700; }
+.forecast .yes { color: #1b5e20; font-weight: 700; }
+.forecast .high { color: #e65100; font-weight: 700; }
+
+.sec-head { padding: 13px 18px; border-radius: 10px; color: white; font-size: 1.05em; font-weight: 700; margin: 26px 0 12px; }
+.sec-a { background: linear-gradient(90deg, #00695c, #00897b); }
+.sec-b { background: linear-gradient(90deg, #b71c1c, #c62828); }
+.sec-c { background: linear-gradient(90deg, #1a237e, #283593); }
+.sec-tip { background: linear-gradient(90deg, #e65100, #ef6c00); }
+
+.q-card { background: white; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); overflow: hidden; border-left: 4px solid #0d47a1; }
+.q-head { padding: 13px 16px; display: flex; align-items: flex-start; gap: 10px; }
+.q-num { background: #0d47a1; color: white; font-weight: 700; padding: 3px 10px; border-radius: 6px; font-size: 0.88em; white-space: nowrap; margin-top: 2px; }
+.q-text { flex: 1; font-weight: 600; font-size: 0.97em; line-height: 1.5; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 0.72em; font-weight: 700; color: white; }
+.b-hot { background: #c62828; }
+.b-med { background: #e65100; }
+.b-marks { background: #1565c0; }
+.b-new { background: #2e7d32; }
+.toggle-btn { background: #e3f2fd; border: none; padding: 5px 12px; border-radius: 6px; font-size: 0.8em; cursor: pointer; color: #0d47a1; font-weight: 700; white-space: nowrap; align-self: flex-start; margin-top: 2px; }
+
+.answer { display: none; padding: 4px 16px 18px; border-top: 2px solid #e3f2fd; }
+.answer.open { display: block; }
+.answer h4 { color: #0d47a1; margin: 14px 0 7px; font-size: 0.97em; border-bottom: 1px solid #e3f2fd; padding-bottom: 4px; }
+.answer p { margin-bottom: 8px; font-size: 0.92em; }
+.answer ul, .answer ol { margin: 6px 0 10px 22px; font-size: 0.92em; }
+.answer li { margin-bottom: 5px; }
+
+table.data { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.87em; }
+table.data th { background: #e3f2fd; color: #0d47a1; padding: 7px 9px; text-align: center; font-weight: 700; border: 1px solid #bbdefb; }
+table.data td { border: 1px solid #ddd; padding: 6px 9px; text-align: center; vertical-align: top; }
+table.data td:first-child { text-align: left; font-weight: 600; }
+table.data tr:nth-child(even) td { background: #f9f9f9; }
+table.data .total { background: #e8f5e9; font-weight: 700; }
+
+.formula-box { background: #fff3e0; border: 2px solid #ff9800; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; line-height: 1.8; }
+.formula-box .formula-title { font-family: sans-serif; font-weight: 700; color: #e65100; margin-bottom: 6px; font-size: 0.95em; }
+
+.tip { background: #fff8e1; border-left: 4px solid #fbc02d; padding: 10px 12px; border-radius: 5px; margin: 10px 0; font-size: 0.88em; }
+.tip b { color: #e65100; }
+.key { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 10px 12px; border-radius: 5px; margin: 10px 0; font-size: 0.88em; }
+.warning { background: #fce4ec; border-left: 4px solid #c62828; padding: 10px 12px; border-radius: 5px; margin: 10px 0; font-size: 0.88em; }
+
+.steps-ol { counter-reset: step; padding-left: 0; }
+.steps-ol li { counter-increment: step; list-style: none; margin-bottom: 8px; font-size: 0.92em; }
+.steps-ol li::before { content: "Step " counter(step) ": "; font-weight: 700; color: #0d47a1; }
+
+footer { text-align: center; padding: 24px; color: #7f8c8d; font-size: 0.82em; margin-top: 10px; }
+@media (max-width: 600px) {
+  body { padding: 8px; }
+  header h1 { font-size: 1.2em; }
+  table.data { font-size: 0.76em; }
+  table.data th, table.data td { padding: 4px 5px; }
+  .formula-box { font-size: 0.78em; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Business Statistics — 2026 Predicted Paper + Full Answers</h1>
+  <p>Complete Model Answers with Numericals | Based on 2024–2025 Pattern</p>
+  <div class="meta">
+    <span>📅 April 27, 2026 (Monday)</span>
+    <span>⏰ 2:00 PM – 5:00 PM</span>
+    <span>📄 Paper 62205 | BACKLOG</span>
+    <span>🎯 Target: 60+/70</span>
+  </div>
+</header>
+
+<div class="exam-box">
+  <h2>Exam Structure</h2>
+  <table>
+    <tr><td>Section A</td><td>7 questions × 5 marks | Answer any 5 = 25 marks</td></tr>
+    <tr><td>Section B</td><td>4 questions × 10 marks | Answer any 3 = 30 marks</td></tr>
+    <tr><td>Section C</td><td>1 compulsory Two-Way ANOVA = 15 marks</td></tr>
+    <tr><td>Time Target</td><td>A: 50 min | B: 60 min | C: 50 min | Review: 20 min</td></tr>
+  </table>
+</div>
+
+<div class="forecast">
+  <h3>🔥 2026 Probability Forecast</h3>
+  <table>
+    <tr><th>Topic</th><th>Appeared</th><th>2026 Chance</th></tr>
+    <tr><td>Skewed Distribution + Skewness Formulas</td><td>2024 + 2025</td><td class="yes">GUARANTEED</td></tr>
+    <tr><td>Trend Line — Least Squares Method</td><td>2024 + 2025</td><td class="yes">GUARANTEED</td></tr>
+    <tr><td>Index Numbers — Fisher's + TRT + FRT</td><td>2024 + 2025</td><td class="yes">GUARANTEED</td></tr>
+    <tr><td>Correlation — Karl Pearson's r</td><td>2024 + 2025</td><td class="yes">GUARANTEED</td></tr>
+    <tr><td>Regression Analysis</td><td>2024 + 2025</td><td class="yes">GUARANTEED</td></tr>
+    <tr><td>Decision Tree (EMV)</td><td>2024 + 2025</td><td class="yes">GUARANTEED</td></tr>
+    <tr><td>Two-Way ANOVA</td><td>2024 + 2025</td><td class="yes">GUARANTEED (Case Study)</td></tr>
+    <tr><td>Hypothesis Testing (Z/t/Chi-square)</td><td>2024</td><td class="high">Very High</td></tr>
+    <tr><td>Bayes' Theorem / Probability</td><td>2024</td><td class="high">High</td></tr>
+    <tr><td>Central Tendency (Mean/Median/Mode)</td><td>2023</td><td class="high">Medium</td></tr>
+  </table>
+</div>
+
+<!-- ===== SECTION A ===== -->
+<div class="sec-head sec-a">SECTION A — Short Answer Questions (5 Marks Each) | Answer Any 5 of 7</div>
+
+<!-- A1 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">Q1</span>
+    <div class="q-text">What is Asymmetric Distribution? Explain its types with measures of skewness.
+      <div class="badges"><span class="badge b-hot">BOTH YEARS 2024+2025</span><span class="badge b-marks">5 Marks</span><span class="badge b-hot">GUARANTEED</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('a1')">Show Answer</button>
+  </div>
+  <div class="answer" id="a1">
+    <h4>Definition</h4>
+    <p><b>Asymmetric (Skewed) Distribution</b> is a frequency distribution where data is not equally distributed on both sides of the mean. Unlike a normal bell curve, one tail is longer than the other.</p>
+
+    <h4>Type 1 — Positively Skewed (Right Skewed)</h4>
+    <ul>
+      <li>Tail extends to the <b>RIGHT</b></li>
+      <li>Relationship: <b>Mean &gt; Median &gt; Mode</b></li>
+      <li>Majority of values are low; a few very high values pull the mean rightward</li>
+      <li>Skewness coefficient &gt; 0 (positive)</li>
+      <li><b>Example:</b> Income distribution in India — most people earn moderate income, but a few billionaires pull the mean up</li>
+    </ul>
+
+    <h4>Type 2 — Negatively Skewed (Left Skewed)</h4>
+    <ul>
+      <li>Tail extends to the <b>LEFT</b></li>
+      <li>Relationship: <b>Mean &lt; Median &lt; Mode</b></li>
+      <li>Majority of values are high; a few very low values pull the mean leftward</li>
+      <li>Skewness coefficient &lt; 0 (negative)</li>
+      <li><b>Example:</b> Age at retirement — most people retire around 58–60, but a few retire very early at 40</li>
+    </ul>
+
+    <h4>Type 3 — Symmetric (Zero Skew)</h4>
+    <ul>
+      <li>Both tails are equal | <b>Mean = Median = Mode</b></li>
+      <li>Example: Normal distribution (bell curve)</li>
+    </ul>
+
+    <h4>Measures of Skewness</h4>
+    <div class="formula-box">
+      <div class="formula-title">Karl Pearson's Coefficient:</div>
+      Sk = 3(Mean − Median) / Standard Deviation<br>
+      Range: No fixed limit | 0 = symmetric | Positive = right skew | Negative = left skew
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">Bowley's Coefficient (Quartile Skewness):</div>
+      Sk = (Q3 + Q1 − 2Q2) / (Q3 − Q1)<br>
+      Q1 = First Quartile | Q2 = Median | Q3 = Third Quartile<br>
+      Range: −1 to +1 | Used when data has open-ended classes or outliers
+    </div>
+    <div class="tip"><b>Exam Tip:</b> Draw a rough sketch of the three curves. Write both formulas. Give both examples. This gets full 5 marks easily.</div>
+  </div>
+</div>
+
+<!-- A2 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">Q2</span>
+    <div class="q-text">Explain the Least Squares Method for fitting a Trend Line to time series data.
+      <div class="badges"><span class="badge b-hot">BOTH YEARS 2024+2025</span><span class="badge b-marks">5 Marks</span><span class="badge b-hot">GUARANTEED</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('a2')">Show Answer</button>
+  </div>
+  <div class="answer" id="a2">
+    <h4>Definition</h4>
+    <p><b>Least Squares Method</b> fits a straight line to time series data such that the sum of the squared deviations between actual values and estimated trend values is minimized.</p>
+
+    <div class="formula-box">
+      <div class="formula-title">Trend Equation:</div>
+      Y = a + bX<br><br>
+      Where:<br>
+      Y = Estimated (trend) value<br>
+      X = Coded time period (so ΣX = 0)<br>
+      a = ΣY / n (Y-intercept = mean of Y)<br>
+      b = ΣXY / ΣX² (slope = average change per period)
+    </div>
+
+    <h4>Steps</h4>
+    <ol class="steps-ol">
+      <li>List all years and Y values (sales/production/etc.)</li>
+      <li>Code X values so that ΣX = 0:<br>
+        — Odd n: middle year = 0, then −1, −2... backward and +1, +2... forward<br>
+        — Even n: use −1, −3, −5... and +1, +3, +5...</li>
+      <li>Calculate XY and X² for each row</li>
+      <li>Find column sums: ΣY, ΣXY, ΣX²</li>
+      <li>Calculate: a = ΣY/n and b = ΣXY/ΣX²</li>
+      <li>Write trend equation: Y = a + bX</li>
+      <li>Substitute X values to get trend values (Ŷ)</li>
+      <li>Forecast future periods by extending X coding</li>
+    </ol>
+
+    <h4>Worked Example</h4>
+    <table class="data">
+      <tr><th>Year</th><th>Sales Y</th><th>X (coded)</th><th>XY</th><th>X²</th></tr>
+      <tr><td>2019</td><td>80</td><td>−2</td><td>−160</td><td>4</td></tr>
+      <tr><td>2020</td><td>90</td><td>−1</td><td>−90</td><td>1</td></tr>
+      <tr><td>2021</td><td>100</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>2022</td><td>110</td><td>+1</td><td>110</td><td>1</td></tr>
+      <tr><td>2023</td><td>120</td><td>+2</td><td>240</td><td>4</td></tr>
+      <tr class="total"><td>Total</td><td>500</td><td>0</td><td>100</td><td>10</td></tr>
+    </table>
+    <p>a = 500/5 = <b>100</b> &nbsp;&nbsp; b = 100/10 = <b>10</b></p>
+    <p>Trend equation: <b>Y = 100 + 10X</b></p>
+    <p>Forecast 2024 (X = 3): Y = 100 + 10(3) = <b>130 units</b></p>
+
+    <div class="key"><b>Key Point:</b> Always code X so ΣX = 0 — this simplifies the normal equations to just two direct formulas for a and b.</div>
+  </div>
+</div>
+
+<!-- A3 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">Q3</span>
+    <div class="q-text">Explain Fisher's Ideal Index Number. Verify Time Reversal Test and Factor Reversal Test.
+      <div class="badges"><span class="badge b-hot">BOTH YEARS 2024+2025</span><span class="badge b-marks">5 Marks</span><span class="badge b-hot">GUARANTEED</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('a3')">Show Answer</button>
+  </div>
+  <div class="answer" id="a3">
+    <h4>Index Numbers — Introduction</h4>
+    <p><b>Index Numbers</b> are statistical measures showing the relative change in a variable (price, quantity) over time, expressed as a percentage of the base period.</p>
+
+    <h4>Three Main Price Indices</h4>
+    <div class="formula-box">
+      <div class="formula-title">Laspeyres' Index (Base Year Weights):</div>
+      P01(L) = (ΣP1Q0 / ΣP0Q0) × 100 &nbsp;→ Tends to OVERSTATE price increase
+
+      <br><br><div class="formula-title">Paasche's Index (Current Year Weights):</div>
+      P01(P) = (ΣP1Q1 / ΣP0Q1) × 100 &nbsp;→ Tends to UNDERSTATE price increase
+
+      <br><br><div class="formula-title">Fisher's Ideal Index (Geometric Mean of Both):</div>
+      P01(F) = √[ (ΣP1Q0/ΣP0Q0) × (ΣP1Q1/ΣP0Q1) ] × 100
+    </div>
+
+    <h4>Why Fisher's is Called "Ideal" — 4 Reasons</h4>
+    <ol>
+      <li>It is the geometric mean of Laspeyres' and Paasche's — balancing their biases</li>
+      <li>It satisfies the <b>Time Reversal Test</b></li>
+      <li>It satisfies the <b>Factor Reversal Test</b></li>
+      <li>It is free from upward or downward bias</li>
+    </ol>
+
+    <h4>Time Reversal Test (TRT)</h4>
+    <p>An index satisfies TRT if: <b>P01 × P10 = 1</b></p>
+    <p>This means: if we compute index from period 0→1 and then 1→0, their product must equal 1.</p>
+    <p>Fisher's satisfies TRT because: P01(F) × P10(F) = √(L01 × Pa01) × √(L10 × Pa10) = 1 ✓</p>
+    <p>Laspeyres' and Paasche's individually do NOT satisfy TRT.</p>
+
+    <h4>Factor Reversal Test (FRT)</h4>
+    <p>An index satisfies FRT if: <b>Price Index × Quantity Index = Value Ratio</b></p>
+    <p>i.e., P01 × Q01 = ΣP1Q1 / ΣP0Q0</p>
+    <p>Fisher's satisfies FRT because interchanging prices and quantities in its formula gives the same symmetric result. ✓</p>
+
+    <div class="tip"><b>Exam Tip:</b> Write all three index formulas. State why Fisher's is "Ideal" (4 reasons). Then write TRT and FRT formulas with the verification statement. This fills one full page easily.</div>
+  </div>
+</div>
+
+<!-- A4 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">Q4</span>
+    <div class="q-text">What is Hypothesis Testing? Explain Type I and Type II errors. Describe the steps.
+      <div class="badges"><span class="badge b-med">2024</span><span class="badge b-marks">5 Marks</span><span class="badge b-new">HIGH PROBABILITY</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('a4')">Show Answer</button>
+  </div>
+  <div class="answer" id="a4">
+    <h4>Definition</h4>
+    <p><b>Hypothesis Testing</b> is a formal statistical procedure for making decisions about population parameters based on sample data.</p>
+
+    <h4>Key Terms</h4>
+    <ul>
+      <li><b>Null Hypothesis (H0):</b> Statement of no effect or no difference. Assumed true until proven otherwise. Example: H0: Mean salary = ₹50,000</li>
+      <li><b>Alternative Hypothesis (H1):</b> Contradicts H0 — what we want to prove. Example: H1: Mean salary ≠ ₹50,000</li>
+      <li><b>Level of Significance (α):</b> Probability of rejecting H0 when it is true. Usually 0.05 (5%) or 0.01 (1%).</li>
+    </ul>
+
+    <h4>Type I and Type II Errors</h4>
+    <table class="data">
+      <tr><th>Decision</th><th>H0 is TRUE</th><th>H0 is FALSE</th></tr>
+      <tr><td>Reject H0</td><td style="background:#fce4ec;color:#c62828;font-weight:700;">Type I Error (α)<br>False Positive</td><td style="background:#e8f5e9;color:#2e7d32;font-weight:700;">Correct Decision</td></tr>
+      <tr><td>Accept H0</td><td style="background:#e8f5e9;color:#2e7d32;font-weight:700;">Correct Decision</td><td style="background:#fce4ec;color:#c62828;font-weight:700;">Type II Error (β)<br>False Negative</td></tr>
+    </table>
+    <p><b>Type I Error:</b> Rejecting H0 when it is actually TRUE (False Positive). Example: Concluding a medicine works when it actually doesn't.</p>
+    <p><b>Type II Error:</b> Accepting H0 when it is actually FALSE (False Negative). Example: Concluding a medicine doesn't work when it actually does.</p>
+    <p><b>Trade-off:</b> Reducing Type I error (lower α) increases Type II error (higher β). They cannot both be minimized simultaneously.</p>
+
+    <h4>6 Steps of Hypothesis Testing</h4>
+    <ol>
+      <li>State H0 and H1 clearly</li>
+      <li>Select level of significance α (0.05 or 0.01)</li>
+      <li>Choose appropriate test statistic (Z, t, χ², F)</li>
+      <li>Calculate the test statistic from sample data</li>
+      <li>Find critical value from statistical tables</li>
+      <li>Decision: If |calculated| &gt; |critical| → Reject H0. State conclusion in plain language.</li>
+    </ol>
+
+    <div class="formula-box">
+      <div class="formula-title">Common Test Statistics:</div>
+      Z-test (n&gt;30): Z = (X̄ − μ) / (σ/√n) &nbsp;→ Critical at α=0.05: ±1.96<br>
+      t-test (n&lt;30): t = (X̄ − μ) / (s/√n) &nbsp;→ df = n−1<br>
+      χ²-test: χ² = Σ[(O−E)²/E] &nbsp;→ df = (r−1)(c−1)
+    </div>
+  </div>
+</div>
+
+<!-- A5 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">Q5</span>
+    <div class="q-text">Explain Bayes' Theorem with a worked numerical example.
+      <div class="badges"><span class="badge b-med">2024</span><span class="badge b-marks">5 Marks</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('a5')">Show Answer</button>
+  </div>
+  <div class="answer" id="a5">
+    <h4>Definition</h4>
+    <p><b>Bayes' Theorem</b> is a formula for updating the probability of a hypothesis (event) based on new evidence. It calculates the <i>posterior probability</i> — the probability of an event AFTER observing new information.</p>
+
+    <div class="formula-box">
+      <div class="formula-title">Bayes' Theorem Formula:</div>
+      P(A|B) = [P(B|A) × P(A)] / P(B)<br><br>
+      Expanded (for multiple events A1, A2, ... An):<br>
+      P(Ai|B) = P(B|Ai) × P(Ai) / Σ[P(B|Aj) × P(Aj)]<br><br>
+      Where:<br>
+      P(A) = Prior probability (before evidence)<br>
+      P(B|A) = Likelihood (probability of evidence given hypothesis)<br>
+      P(A|B) = Posterior probability (after evidence)
+    </div>
+
+    <h4>Worked Example</h4>
+    <p>A factory has three machines A, B, C producing 30%, 45%, 25% of total output respectively. Defect rates: A = 2%, B = 3%, C = 5%. A randomly selected item is found defective. What is the probability it came from Machine B?</p>
+
+    <table class="data">
+      <tr><th>Machine</th><th>P(Machine)</th><th>P(Defect|Machine)</th><th>P(Machine) × P(Defect|Machine)</th></tr>
+      <tr><td>A</td><td>0.30</td><td>0.02</td><td>0.006</td></tr>
+      <tr><td>B</td><td>0.45</td><td>0.03</td><td>0.0135</td></tr>
+      <tr><td>C</td><td>0.25</td><td>0.05</td><td>0.0125</td></tr>
+      <tr class="total"><td>Total P(Defective)</td><td></td><td></td><td>0.032</td></tr>
+    </table>
+
+    <p>P(B | Defective) = 0.0135 / 0.032 = <b>0.4219 = 42.19%</b></p>
+    <div class="key"><b>Conclusion:</b> Even though Machine B produces the most (45%), there is a 42.19% probability that a defective item came from Machine B.</div>
+    <div class="tip"><b>Exam Tip:</b> Always draw the table. Show prior probabilities × likelihoods, sum them for total P(B), then divide. Clearly label posterior probability.</div>
+  </div>
+</div>
+
+<!-- A6 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">Q6</span>
+    <div class="q-text">Explain Measures of Central Tendency — Mean, Median, Mode with their relationship.
+      <div class="badges"><span class="badge b-med">2023</span><span class="badge b-marks">5 Marks</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('a6')">Show Answer</button>
+  </div>
+  <div class="answer" id="a6">
+    <h4>Definition</h4>
+    <p><b>Central Tendency</b> refers to a single value that represents the typical or central value of a dataset. The three main measures are Mean, Median, and Mode.</p>
+
+    <h4>1. Arithmetic Mean</h4>
+    <p>Sum of all observations divided by the number of observations.</p>
+    <div class="formula-box">Raw data: Mean = ΣX / n<br>Grouped data: Mean = Σ(fX) / Σf &nbsp;(f = frequency, X = midpoint)</div>
+    <p>Advantages: Uses all data, easy to calculate, best for further analysis. Disadvantage: Affected by extreme values (outliers).</p>
+
+    <h4>2. Median</h4>
+    <p>The middle value when data is arranged in order.</p>
+    <div class="formula-box">Odd n: Median = (n+1)/2 th value<br>Even n: Average of n/2 th and (n/2+1) th values<br>Grouped: Median = L + [(N/2 − CF)/f] × h</div>
+    <p>Advantage: Not affected by extreme values. Limitation: Does not use all data values.</p>
+
+    <h4>3. Mode</h4>
+    <p>The most frequently occurring value.</p>
+    <div class="formula-box">Grouped: Mode = L + [(f1−f0)/(2f1−f0−f2)] × h<br>f1 = modal class frequency | f0 = before | f2 = after | h = class width</div>
+    <p>Advantage: Can be used for qualitative data, not affected by extremes. Can be no mode, one mode, or multiple modes.</p>
+
+    <h4>Relationship Between the Three</h4>
+    <table class="data">
+      <tr><th>Distribution Type</th><th>Relationship</th><th>Example</th></tr>
+      <tr><td>Symmetric</td><td>Mean = Median = Mode</td><td>Normal distribution</td></tr>
+      <tr><td>Positively Skewed</td><td>Mean &gt; Median &gt; Mode</td><td>Income distribution</td></tr>
+      <tr><td>Negatively Skewed</td><td>Mean &lt; Median &lt; Mode</td><td>Retirement age</td></tr>
+    </table>
+    <div class="formula-box"><div class="formula-title">Empirical Relationship:</div>Mode = 3 Median − 2 Mean</div>
+  </div>
+</div>
+
+<!-- A7 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">Q7</span>
+    <div class="q-text">Distinguish between Parametric and Non-Parametric tests. When is each used?
+      <div class="badges"><span class="badge b-med">2024</span><span class="badge b-marks">5 Marks</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('a7')">Show Answer</button>
+  </div>
+  <div class="answer" id="a7">
+    <h4>Definition</h4>
+    <p><b>Parametric Tests</b> assume the population follows a specific distribution (usually normal) and use parameters (mean, variance) for testing.</p>
+    <p><b>Non-Parametric Tests</b> make no assumptions about the population distribution. They are distribution-free tests.</p>
+
+    <table class="data">
+      <tr><th>Feature</th><th>Parametric Tests</th><th>Non-Parametric Tests</th></tr>
+      <tr><td>Distribution Assumption</td><td>Assumes normal distribution</td><td>No distribution assumed</td></tr>
+      <tr><td>Data Scale</td><td>Interval or Ratio scale</td><td>Nominal or Ordinal scale</td></tr>
+      <tr><td>Sample Size</td><td>Larger samples preferred</td><td>Works for small samples</td></tr>
+      <tr><td>Sensitivity to Outliers</td><td>Sensitive to outliers</td><td>More robust to outliers</td></tr>
+      <tr><td>Statistical Power</td><td>More powerful when assumptions met</td><td>Less powerful but wider applicability</td></tr>
+      <tr><td>Examples</td><td>Z-test, t-test, ANOVA, Pearson's r</td><td>Chi-square, Mann-Whitney, Spearman's rs, Sign test</td></tr>
+    </table>
+
+    <h4>When to Use Non-Parametric</h4>
+    <ul>
+      <li>Data is ranked (ordinal) or categorical (nominal)</li>
+      <li>Sample is small (n &lt; 30) and not normally distributed</li>
+      <li>Outliers are present that would distort parametric results</li>
+      <li>Population distribution is unknown</li>
+    </ul>
+    <div class="key"><b>Key Principle:</b> Always prefer parametric tests when assumptions are met — they are more powerful. Use non-parametric when assumptions are violated or data type requires it.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION B ===== -->
+<div class="sec-head sec-b">SECTION B — Long Answer Questions (10 Marks Each) | Answer Any 3 of 4</div>
+
+<!-- B1 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">B1</span>
+    <div class="q-text">Calculate Karl Pearson's Coefficient of Correlation and fit a regression line Y on X from the following data. Also explain the difference between Correlation and Regression.
+      <div class="badges"><span class="badge b-hot">BOTH YEARS 2024+2025</span><span class="badge b-marks">10 Marks</span><span class="badge b-hot">GUARANTEED</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('b1')">Show Answer</button>
+  </div>
+  <div class="answer" id="b1">
+    <h4>Given Data</h4>
+    <table class="data">
+      <tr><th>X (Advertising ₹000)</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr>
+      <tr><td>Y (Sales ₹000)</th><td>5</td><td>10</td><td>12</td><td>16</td><td>17</td></tr>
+    </table>
+
+    <h4>Calculation Table</h4>
+    <table class="data">
+      <tr><th>X</th><th>Y</th><th>X²</th><th>Y²</th><th>XY</th></tr>
+      <tr><td>2</td><td>5</td><td>4</td><td>25</td><td>10</td></tr>
+      <tr><td>4</td><td>10</td><td>16</td><td>100</td><td>40</td></tr>
+      <tr><td>6</td><td>12</td><td>36</td><td>144</td><td>72</td></tr>
+      <tr><td>8</td><td>16</td><td>64</td><td>256</td><td>128</td></tr>
+      <tr><td>10</td><td>17</td><td>100</td><td>289</td><td>170</td></tr>
+      <tr class="total"><td>ΣX=30</td><td>ΣY=60</td><td>ΣX²=220</td><td>ΣY²=814</td><td>ΣXY=420</td></tr>
+    </table>
+    <p>n = 5</p>
+
+    <h4>Step 1: Karl Pearson's r</h4>
+    <div class="formula-box">
+      r = [nΣXY − ΣXΣY] / √{[nΣX² − (ΣX)²][nΣY² − (ΣY)²]}<br><br>
+      Numerator = 5(420) − (30)(60) = 2100 − 1800 = 300<br>
+      Denominator Part 1 = 5(220) − (30)² = 1100 − 900 = 200<br>
+      Denominator Part 2 = 5(814) − (60)² = 4070 − 3600 = 470<br>
+      √(200 × 470) = √94000 = 306.6<br><br>
+      <b>r = 300 / 306.6 = 0.978</b>
+    </div>
+    <div class="key"><b>Interpretation:</b> r = 0.978 indicates a very strong positive correlation. As advertising increases, sales increase proportionally.</div>
+
+    <h4>Step 2: Regression Line Y on X</h4>
+    <div class="formula-box">
+      b = [nΣXY − ΣXΣY] / [nΣX² − (ΣX)²]<br>
+      b = 300 / 200 = <b>1.5</b><br><br>
+      X̄ = 30/5 = 6 &nbsp;&nbsp; Ȳ = 60/5 = 12<br>
+      a = Ȳ − b(X̄) = 12 − 1.5(6) = 12 − 9 = <b>3</b><br><br>
+      <b>Regression Equation: Y = 3 + 1.5X</b>
+    </div>
+    <p>Prediction: If advertising = ₹12,000 (X=12): Y = 3 + 1.5(12) = <b>₹21,000 sales</b></p>
+
+    <h4>Correlation vs Regression</h4>
+    <table class="data">
+      <tr><th>Correlation</th><th>Regression</th></tr>
+      <tr><td>Measures degree and direction of relationship</td><td>Establishes mathematical equation for prediction</td></tr>
+      <tr><td>No dependent/independent distinction</td><td>Clear dependent (Y) and independent (X) variables</td></tr>
+      <tr><td>Value between −1 and +1</td><td>Gives equation: Y = a + bX</td></tr>
+      <tr><td>Symmetric: rXY = rYX</td><td>Asymmetric: Y on X ≠ X on Y</td></tr>
+      <tr><td>Cannot predict values</td><td>Can predict values of dependent variable</td></tr>
+    </table>
+    <div class="tip"><b>Exam Tip:</b> Show EVERY step in the table. State r interpretation. Write regression equation explicitly. Make the prediction statement. End with the comparison table.</div>
+  </div>
+</div>
+
+<!-- B2 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">B2</span>
+    <div class="q-text">Calculate Fisher's Ideal Index Number and verify Time Reversal Test and Factor Reversal Test from the following data.
+      <div class="badges"><span class="badge b-hot">BOTH YEARS 2024+2025</span><span class="badge b-marks">10 Marks</span><span class="badge b-hot">GUARANTEED</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('b2')">Show Answer</button>
+  </div>
+  <div class="answer" id="b2">
+    <h4>Given Data</h4>
+    <table class="data">
+      <tr><th rowspan="2">Commodity</th><th colspan="2">Base Year (2020)</th><th colspan="2">Current Year (2024)</th></tr>
+      <tr><th>Price (P0)</th><th>Qty (Q0)</th><th>Price (P1)</th><th>Qty (Q1)</th></tr>
+      <tr><td>Rice</td><td>40</td><td>10</td><td>50</td><td>12</td></tr>
+      <tr><td>Wheat</td><td>30</td><td>15</td><td>40</td><td>18</td></tr>
+      <tr><td>Dal</td><td>60</td><td>8</td><td>75</td><td>10</td></tr>
+      <tr><td>Oil</td><td>80</td><td>5</td><td>100</td><td>6</td></tr>
+    </table>
+
+    <h4>Calculation Table</h4>
+    <table class="data">
+      <tr><th>Item</th><th>P0Q0</th><th>P1Q0</th><th>P0Q1</th><th>P1Q1</th></tr>
+      <tr><td>Rice</td><td>400</td><td>500</td><td>480</td><td>600</td></tr>
+      <tr><td>Wheat</td><td>450</td><td>600</td><td>540</td><td>720</td></tr>
+      <tr><td>Dal</td><td>480</td><td>600</td><td>600</td><td>750</td></tr>
+      <tr><td>Oil</td><td>400</td><td>500</td><td>480</td><td>600</td></tr>
+      <tr class="total"><td><b>Total</b></td><td><b>1730</b></td><td><b>2200</b></td><td><b>2100</b></td><td><b>2670</b></td></tr>
+    </table>
+
+    <h4>Step 1: Calculate Laspeyres' and Paasche's</h4>
+    <div class="formula-box">
+      Laspeyres' P01(L) = (ΣP1Q0 / ΣP0Q0) × 100 = (2200/1730) × 100 = <b>127.17</b><br><br>
+      Paasche's P01(P) = (ΣP1Q1 / ΣP0Q1) × 100 = (2670/2100) × 100 = <b>127.14</b>
+    </div>
+
+    <h4>Step 2: Fisher's Ideal Index</h4>
+    <div class="formula-box">
+      P01(F) = √(Laspeyres' × Paasche') = √(127.17 × 127.14)<br>
+      = √16166.61 = <b>127.15</b>
+    </div>
+
+    <h4>Step 3: Verify Time Reversal Test (TRT)</h4>
+    <div class="formula-box">
+      P10(L) = (ΣP0Q1 / ΣP1Q1) × 100 = (2100/2670) × 100 = 78.65<br>
+      P10(P) = (ΣP0Q0 / ΣP1Q0) × 100 = (1730/2200) × 100 = 78.64<br>
+      P10(F) = √(78.65 × 78.64) = √6184.5 = 78.64<br><br>
+      TRT Check: P01(F) × P10(F) = 127.15 × (1/127.15) = <b>1 ✓ TRT SATISFIED</b>
+    </div>
+
+    <h4>Step 4: Verify Factor Reversal Test (FRT)</h4>
+    <div class="formula-box">
+      Q01(F) = √[(ΣQ1P0/ΣQ0P0) × (ΣQ1P1/ΣQ0P1)]<br>
+      = √[(2100/1730) × (2670/2200)] = √(1.214 × 1.214) = 1.2138<br><br>
+      FRT Check: P01(F) × Q01(F) = 1.2715 × 1.2138 = 1.5433<br>
+      Value Ratio = ΣP1Q1 / ΣP0Q0 = 2670/1730 = <b>1.5434 ≈ 1.5433 ✓ FRT SATISFIED</b>
+    </div>
+
+    <div class="key"><b>Conclusion:</b> Fisher's Ideal Index = 127.15. Prices have risen by approximately 27.15% from 2020 to 2024. Fisher's satisfies both TRT and FRT, confirming it is the "Ideal" index number.</div>
+    <div class="tip"><b>Exam Tip:</b> Always make a table with P0Q0, P1Q0, P0Q1, P1Q1 columns. Calculate Laspeyres' and Paasche's first, then Fisher's. State both test results explicitly.</div>
+  </div>
+</div>
+
+<!-- B3 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">B3</span>
+    <div class="q-text">A manager is evaluating two business options. Draw a decision tree and determine the best decision using Expected Monetary Value (EMV).
+      <div class="badges"><span class="badge b-hot">BOTH YEARS 2024+2025</span><span class="badge b-marks">10 Marks</span><span class="badge b-hot">GUARANTEED</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('b3')">Show Answer</button>
+  </div>
+  <div class="answer" id="b3">
+    <h4>Problem</h4>
+    <p>A retail company has two options:</p>
+    <p><b>Option A: Open a Premium Showroom</b> — Investment cost ₹15,00,000</p>
+    <ul>
+      <li>70% chance of high success: Annual profit ₹25,00,000</li>
+      <li>30% chance of failure → then can try subletting:
+        <ul>
+          <li>80% chance of sublet: Annual rent income ₹6,00,000</li>
+          <li>20% chance of no sublet: ₹0</li>
+        </ul>
+      </li>
+    </ul>
+    <p><b>Option B: Set Up a Factory Outlet</b> — Investment cost ₹2,00,000</p>
+    <ul>
+      <li>50% chance of success: Annual profit ₹10,00,000</li>
+      <li>50% chance of failure: ₹0</li>
+    </ul>
+
+    <h4>Solution — Working Backwards (Rollback Method)</h4>
+    <div class="formula-box">
+      <div class="formula-title">EMV Formula: EMV = Σ(Probability × Payoff)</div>
+    </div>
+
+    <h4>Option A Calculation</h4>
+    <div class="formula-box">
+      Failure Branch Chance Node EMV:<br>
+      = (0.80 × 6,00,000) + (0.20 × 0) = 4,80,000 + 0 = ₹4,80,000<br><br>
+      Option A Total EMV:<br>
+      = (0.70 × 25,00,000) + (0.30 × 4,80,000) − 15,00,000<br>
+      = 17,50,000 + 1,44,000 − 15,00,000<br>
+      = <b>₹3,94,000</b>
+    </div>
+
+    <h4>Option B Calculation</h4>
+    <div class="formula-box">
+      Option B EMV:<br>
+      = (0.50 × 10,00,000) + (0.50 × 0) − 2,00,000<br>
+      = 5,00,000 − 2,00,000<br>
+      = <b>₹3,00,000</b>
+    </div>
+
+    <h4>Decision</h4>
+    <table class="data">
+      <tr><th>Option</th><th>EMV</th><th>Decision</th></tr>
+      <tr><td>A: Premium Showroom</td><td>₹3,94,000</td><td style="background:#e8f5e9;color:#1b5e20;font-weight:700;">✓ SELECTED</td></tr>
+      <tr><td>B: Factory Outlet</td><td>₹3,00,000</td><td>Not selected</td></tr>
+    </table>
+    <div class="key"><b>Optimal Decision: Open the Premium Showroom</b> with EMV of ₹3,94,000 which is higher than Factory Outlet EMV of ₹3,00,000.</div>
+
+    <h4>Theory: Components of a Decision Tree</h4>
+    <ul>
+      <li><b>Decision Node (□ Square):</b> Point where manager makes a choice</li>
+      <li><b>Chance Node (○ Circle):</b> Point where outcomes occur with probabilities</li>
+      <li><b>Branches:</b> Lines showing alternatives or outcomes</li>
+      <li><b>Terminal Nodes:</b> End points showing final payoffs</li>
+      <li><b>Rollback Method:</b> Calculate EMVs from right to left; at decision nodes pick highest EMV</li>
+    </ul>
+    <div class="tip"><b>Exam Tip:</b> Draw the tree in your answer (squares, circles, branches with probabilities). Show all EMV calculations clearly. State the optimal decision with justification.</div>
+  </div>
+</div>
+
+<!-- B4 -->
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">B4</span>
+    <div class="q-text">Explain Correlation Analysis in detail. What are its types? How is Karl Pearson's coefficient interpreted?
+      <div class="badges"><span class="badge b-hot">BOTH YEARS 2024+2025</span><span class="badge b-marks">10 Marks</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('b4')">Show Answer</button>
+  </div>
+  <div class="answer" id="b4">
+    <h4>Definition</h4>
+    <p><b>Correlation Analysis</b> is a statistical technique that measures the degree and direction of the linear relationship between two or more variables. It tells us whether variables move together and how strongly.</p>
+
+    <h4>Types of Correlation</h4>
+    <p><b>Based on Direction:</b></p>
+    <ul>
+      <li><b>Positive Correlation:</b> Both variables increase or decrease together (r &gt; 0). Example: Advertising and Sales — more spending leads to more sales.</li>
+      <li><b>Negative Correlation:</b> One variable increases as the other decreases (r &lt; 0). Example: Price and Demand — higher price leads to lower demand.</li>
+      <li><b>Zero Correlation:</b> No relationship between variables (r = 0). Example: Shoe size and IQ.</li>
+    </ul>
+    <p><b>Based on Number of Variables:</b></p>
+    <ul>
+      <li><b>Simple Correlation:</b> Between two variables only (e.g., income and savings)</li>
+      <li><b>Multiple Correlation:</b> Between one dependent variable and two or more independent variables (e.g., sales depending on both advertising and price)</li>
+      <li><b>Partial Correlation:</b> Between two variables while controlling for the effect of other variables</li>
+    </ul>
+    <p><b>Based on Linearity:</b></p>
+    <ul>
+      <li><b>Linear Correlation:</b> Relationship follows a straight line — plotted points form a linear pattern</li>
+      <li><b>Non-linear (Curvilinear) Correlation:</b> Relationship follows a curve — e.g., relationship between stress and performance (Yerkes-Dodson Law)</li>
+    </ul>
+
+    <h4>Karl Pearson's Coefficient (r)</h4>
+    <div class="formula-box">
+      r = [nΣXY − ΣXΣY] / √{[nΣX² − (ΣX)²] × [nΣY² − (ΣY)²]}<br><br>
+      Properties:<br>
+      r = +1 → Perfect positive correlation<br>
+      r = −1 → Perfect negative correlation<br>
+      r = 0 → No linear relationship<br>
+      0.7 &lt; |r| ≤ 1.0 → Strong correlation<br>
+      0.3 &lt; |r| ≤ 0.7 → Moderate correlation<br>
+      0 &lt; |r| ≤ 0.3 → Weak correlation
+    </div>
+
+    <h4>Spearman's Rank Correlation</h4>
+    <div class="formula-box">
+      rs = 1 − [6Σd²] / [n(n² − 1)]<br>
+      d = difference between ranks of corresponding pairs<br>
+      Used for: ordinal data, small samples, non-normal distributions, ranked data (beauty contests, performance rankings)
+    </div>
+
+    <h4>Assumptions and Limitations</h4>
+    <ul>
+      <li>Pearson's r assumes both variables are quantitative and normally distributed</li>
+      <li>Only measures LINEAR relationships — non-linear relationships may show low r even when strongly related</li>
+      <li>Sensitive to outliers — a single extreme value can change r significantly</li>
+      <li><b>MOST IMPORTANT:</b> Correlation does NOT imply causation. High r between two variables doesn't mean one causes the other (e.g., ice cream sales and drowning rates are positively correlated — both caused by summer, not by each other)</li>
+    </ul>
+
+    <div class="tip"><b>Exam Tip:</b> Cover all three classification types (direction, number, linearity). Write the Pearson formula and interpretation scale. Include Spearman's formula. End with "correlation ≠ causation" — examiners always appreciate this conceptual awareness.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION C ===== -->
+<div class="sec-head sec-c">SECTION C — Compulsory Case Study: Two-Way ANOVA (15 Marks)</div>
+
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">ANOVA</span>
+    <div class="q-text">The following data shows sales (₹ thousands) of a company using 4 different advertising methods across 3 different regions. Test at 5% level of significance whether: (a) Advertising methods make a significant difference (b) Regions make a significant difference.
+      <div class="badges"><span class="badge b-hot">BOTH YEARS 2024+2025</span><span class="badge b-marks">15 Marks</span><span class="badge b-hot">ALWAYS THE CASE STUDY</span></div>
+    </div>
+    <button class="toggle-btn" onclick="toggle('c1')">Show Complete Solution</button>
+  </div>
+  <div class="answer" id="c1">
+
+    <h4>Given Data</h4>
+    <table class="data">
+      <tr><th>Region</th><th>Method A</th><th>Method B</th><th>Method C</th><th>Method D</th><th>Row Total (Ri)</th></tr>
+      <tr><td>Region 1</td><td>10</td><td>14</td><td>12</td><td>11</td><td>47</td></tr>
+      <tr><td>Region 2</td><td>8</td><td>11</td><td>9</td><td>10</td><td>38</td></tr>
+      <tr><td>Region 3</td><td>12</td><td>16</td><td>14</td><td>13</td><td>55</td></tr>
+      <tr class="total"><td>Col Total (Cj)</td><td>30</td><td>41</td><td>35</td><td>34</td><td>T = 140</td></tr>
+    </table>
+    <p>r = 3 rows (regions), c = 4 columns (methods), N = 12</p>
+
+    <h4>Step 1: State Hypotheses</h4>
+    <p>H0(Methods/Columns): There is no significant difference between the four advertising methods.</p>
+    <p>H0(Regions/Rows): There is no significant difference between the three regions.</p>
+    <p>H1: There is a significant difference.</p>
+
+    <h4>Step 2: Correction Factor (CF)</h4>
+    <div class="formula-box">CF = T² / N = 140² / 12 = 19600 / 12 = <b>1633.33</b></div>
+
+    <h4>Step 3: Total Sum of Squares (SST)</h4>
+    <div class="formula-box">
+      SST = Σ(each value²) − CF<br>
+      = (10²+14²+12²+11²+8²+11²+9²+10²+12²+16²+14²+13²) − 1633.33<br>
+      = (100+196+144+121+64+121+81+100+144+256+196+169) − 1633.33<br>
+      = 1692 − 1633.33 = <b>58.67</b>
+    </div>
+
+    <h4>Step 4: Row Sum of Squares (SSR = Regions)</h4>
+    <div class="formula-box">
+      SSR = Σ(Ri² / c) − CF<br>
+      = (47²/4 + 38²/4 + 55²/4) − 1633.33<br>
+      = (2209/4 + 1444/4 + 3025/4) − 1633.33<br>
+      = (552.25 + 361 + 756.25) − 1633.33<br>
+      = 1669.5 − 1633.33 = <b>36.17</b>
+    </div>
+
+    <h4>Step 5: Column Sum of Squares (SSC = Methods)</h4>
+    <div class="formula-box">
+      SSC = Σ(Cj² / r) − CF<br>
+      = (30²/3 + 41²/3 + 35²/3 + 34²/3) − 1633.33<br>
+      = (900/3 + 1681/3 + 1225/3 + 1156/3) − 1633.33<br>
+      = (300 + 560.33 + 408.33 + 385.33) − 1633.33<br>
+      = 1654 − 1633.33 = <b>20.67</b>
+    </div>
+
+    <h4>Step 6: Error Sum of Squares (SSE)</h4>
+    <div class="formula-box">SSE = SST − SSR − SSC = 58.67 − 36.17 − 20.67 = <b>1.83</b></div>
+
+    <h4>Step 7: Degrees of Freedom</h4>
+    <div class="formula-box">
+      df(Rows/Regions) = r − 1 = 3 − 1 = 2<br>
+      df(Columns/Methods) = c − 1 = 4 − 1 = 3<br>
+      df(Error) = (r−1)(c−1) = 2 × 3 = 6<br>
+      df(Total) = N − 1 = 12 − 1 = 11
+    </div>
+
+    <h4>Step 8: Mean Squares</h4>
+    <div class="formula-box">
+      MSR = SSR / df(Rows) = 36.17 / 2 = <b>18.085</b><br>
+      MSC = SSC / df(Columns) = 20.67 / 3 = <b>6.89</b><br>
+      MSE = SSE / df(Error) = 1.83 / 6 = <b>0.305</b>
+    </div>
+
+    <h4>Step 9: F-Ratios</h4>
+    <div class="formula-box">
+      F(Rows/Regions) = MSR / MSE = 18.085 / 0.305 = <b>59.30</b><br>
+      F(Columns/Methods) = MSC / MSE = 6.89 / 0.305 = <b>22.59</b>
+    </div>
+
+    <h4>Step 10: ANOVA Table</h4>
+    <table class="data">
+      <tr><th>Source of Variation</th><th>SS</th><th>df</th><th>MS</th><th>F-Calculated</th><th>F-Table (5%)</th><th>Result</th></tr>
+      <tr><td>Rows (Regions)</td><td>36.17</td><td>2</td><td>18.085</td><td>59.30</td><td>F(2,6) = 5.14</td><td style="color:#1b5e20;font-weight:700;">Significant ✓</td></tr>
+      <tr><td>Columns (Methods)</td><td>20.67</td><td>3</td><td>6.89</td><td>22.59</td><td>F(3,6) = 4.76</td><td style="color:#1b5e20;font-weight:700;">Significant ✓</td></tr>
+      <tr><td>Error (Residual)</td><td>1.83</td><td>6</td><td>0.305</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="total"><td>Total</td><td>58.67</td><td>11</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    </table>
+
+    <h4>Step 11: Conclusion</h4>
+    <div class="key">
+      <b>Regions:</b> F-calculated (59.30) &gt; F-table (5.14) → REJECT H0. There IS a significant difference in sales between the three regions at 5% level of significance.<br><br>
+      <b>Methods:</b> F-calculated (22.59) &gt; F-table (4.76) → REJECT H0. There IS a significant difference between the four advertising methods at 5% level of significance.<br><br>
+      Management should choose advertising methods carefully as they significantly affect sales. Regional differences also need to be accounted for in marketing planning.
+    </div>
+
+    <div class="warning"><b>Common Mistakes to Avoid:</b> (1) Forgetting to subtract CF. (2) Wrong df — df(Error) = (r−1)(c−1), NOT N−r−c+1 in Two-Way without replication. (3) Not stating hypotheses at the beginning. (4) Not writing conclusion in plain language after the table.</div>
+    <div class="tip"><b>Exam Tip:</b> This is 15 marks — give it 45–50 minutes. Write hypotheses first. Show every arithmetic step. Draw the complete ANOVA table. Write TWO conclusions — one for rows, one for columns. This alone can get you 12–14/15 marks.</div>
+  </div>
+</div>
+
+<!-- ===== QUICK TIPS ===== -->
+<div class="sec-head sec-tip">LAST-MINUTE FORMULA SHEET + EXAM STRATEGY</div>
+
+<div class="q-card">
+  <div class="q-head">
+    <span class="q-num">KEY</span>
+    <div class="q-text">All Critical Formulas + Exam Day Plan</div>
+    <button class="toggle-btn" onclick="toggle('key')">Show All</button>
+  </div>
+  <div class="answer" id="key">
+    <h4>Formula Quick Reference</h4>
+    <table class="data">
+      <tr><th>Formula</th><th>What It Calculates</th></tr>
+      <tr><td>r = [nΣXY−ΣXΣY] / √{[nΣX²−(ΣX)²][nΣY²−(ΣY)²]}</td><td>Karl Pearson's Correlation</td></tr>
+      <tr><td>rs = 1 − 6Σd²/[n(n²−1)]</td><td>Spearman's Rank Correlation</td></tr>
+      <tr><td>b = [nΣXY−ΣXΣY]/[nΣX²−(ΣX)²] &nbsp;|&nbsp; a = Ȳ − bX̄</td><td>Regression Y on X</td></tr>
+      <tr><td>Sk = 3(Mean−Median)/SD</td><td>Karl Pearson's Skewness</td></tr>
+      <tr><td>Sk = (Q3+Q1−2Q2)/(Q3−Q1)</td><td>Bowley's Skewness (−1 to +1)</td></tr>
+      <tr><td>Fisher's = √(Laspeyres' × Paasche's)</td><td>Ideal Index Number</td></tr>
+      <tr><td>TRT: P01 × P10 = 1 &nbsp;|&nbsp; FRT: P01×Q01 = ΣP1Q1/ΣP0Q0</td><td>Index Number Tests</td></tr>
+      <tr><td>a = ΣY/n &nbsp;|&nbsp; b = ΣXY/ΣX²</td><td>Least Squares Trend Line</td></tr>
+      <tr><td>EMV = Σ(Probability × Payoff)</td><td>Decision Tree</td></tr>
+      <tr><td>CF = T²/N &nbsp;|&nbsp; SSE = SST−SSR−SSC</td><td>ANOVA Correction + Error SS</td></tr>
+      <tr><td>F = MSR/MSE &nbsp;&amp;&nbsp; MSC/MSE</td><td>ANOVA F-ratios</td></tr>
+      <tr><td>χ² = Σ[(O−E)²/E]</td><td>Chi-Square Test</td></tr>
+      <tr><td>Z = (X̄−μ)/(σ/√n) &nbsp;|&nbsp; t = (X̄−μ)/(s/√n)</td><td>Hypothesis Tests</td></tr>
+      <tr><td>P(Ai|B) = P(B|Ai)×P(Ai) / ΣP(B|Aj)×P(Aj)</td><td>Bayes' Theorem</td></tr>
+      <tr><td>Mode = 3 Median − 2 Mean</td><td>Empirical Relationship</td></tr>
+    </table>
+
+    <h4>Recommended Attempt Order</h4>
+    <table class="data">
+      <tr><th>Section</th><th>Attempt These First</th><th>Target</th></tr>
+      <tr><td>Section A (any 5)</td><td>Q1 (Skewness) + Q2 (Trend Line) + Q3 (Index Numbers) + Q4 (Hypothesis) + Q5 (Bayes')</td><td>20–23/25</td></tr>
+      <tr><td>Section B (any 3)</td><td>B2 (Fisher's Index — numerical) + B3 (Decision Tree — numerical) + B1 (Correlation + Regression)</td><td>25–28/30</td></tr>
+      <tr><td>Section C</td><td>Two-Way ANOVA — compulsory, do last with remaining 45–50 min</td><td>12–14/15</td></tr>
+    </table>
+
+    <h4>Time Budget</h4>
+    <table class="data">
+      <tr><th>Activity</th><th>Time</th></tr>
+      <tr><td>Read paper + choose questions</td><td>10 min</td></tr>
+      <tr><td>Section A — 5 × 10 min</td><td>50 min</td></tr>
+      <tr><td>Section B — 3 × 20 min</td><td>60 min</td></tr>
+      <tr><td>Section C — ANOVA</td><td>45 min</td></tr>
+      <tr><td>Review and check calculations</td><td>15 min</td></tr>
+      <tr class="total"><td><b>Total</b></td><td><b>180 min (3 hours)</b></td></tr>
+    </table>
+    <div class="key"><b>Golden Rules for Statistics Exam:</b> (1) Show EVERY step — partial marks are given. (2) Make neat tables — structured answers score higher. (3) For ANOVA: ALWAYS state hypotheses first, draw complete table, write two conclusions. (4) For numericals: write the formula, substitute values, show arithmetic, state interpretation. (5) Never leave ANOVA blank — even a partial attempt gets marks.</div>
+  </div>
+</div>
+
+<footer>
+  <p>Business Statistics | MBA | Paper 62205 | 2026 Predicted Paper</p>
+  <p style="margin-top:6px;">Based on 2024–2025 question paper pattern analysis | Target: 60+/70</p>
+</footer>
+
+<script>
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  const card = el.closest('.q-card');
+  const btn = card.querySelector('.toggle-btn');
+  btn.textContent = el.classList.contains('open') ? 'Hide Answer' : 'Show Answer';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('a1').classList.add('open');
+  document.querySelector('[onclick="toggle(\'a1\')"]').textContent = 'Hide Answer';
+});
+</script>
+</body>
+</html>
